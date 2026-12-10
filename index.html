@@ -5621,7 +5621,7 @@
       const sent = allProofs.filter(p => p.challengeId === c.id && p.uid === myUid);
       const draft = proofDrafts[c.id];
       const tag = s => s === 'ok' ? '<span class="text-[10px] font-black px-2 py-0.5 rounded-full bg-emerald-600 text-white">انقبلت ✓</span>'
-        : s === 'rejected' ? '<span class="text-[10px] font-black px-2 py-0.5 rounded-full bg-rose-600 text-white">انرفضت، ارفع غيرها</span>'
+        : s === 'rejected' ? '<span class="text-[10px] font-black px-2 py-0.5 rounded-full bg-rose-600 text-white">انرفضت</span>'
         : '<span class="text-[10px] font-black px-2 py-0.5 rounded-full bg-amber-100 text-amber-950">وصلت للمشرف، بانتظار المراجعة</span>';
       const btn = 'h-9 px-3 rounded-xl text-xs font-black border ';
       return '<div class="rounded-2xl p-3 bg-white border-2 border-gold space-y-2">' +
@@ -5634,14 +5634,22 @@
             '<div class="grid grid-cols-3 gap-2"><button type="button" onclick="rotateProofDraft(\'' + id + '\')" class="' + btn + 'bg-cream text-navy border-gold/60">🔄 تدوير</button>' +
             '<button type="button" onclick="dropProofDraft(\'' + id + '\')" class="' + btn + 'bg-rose-600/10 text-rose-800 border-rose-300">🗑️ حذف</button>' +
             '<button type="button" onclick="sendProofPhoto(\'' + id + '\')" class="' + btn + 'bg-gold text-navyDeep border-gold">إرسال</button></div></div>'
+          : sent.length >= 2 ? '<p class="text-xs font-black text-center text-navy">✅ دزيت مرفقين، هذا الحد</p>'
           : '<label class="flex items-center justify-center gap-2 min-h-[56px] rounded-2xl border-2 border-dashed border-gold bg-cream text-navy text-xs font-black cursor-pointer">📷 التقط أو اختار صورة' +
             '<input type="file" accept="image/*" class="hidden" onchange="pickProofPhoto(\'' + id + '\', this)" /></label>') +
         sent.map(p => '<div class="flex items-center gap-2"><img src="' + p.img + '" alt="" class="w-12 h-12 rounded-lg object-cover border border-gold/40 shrink-0" />' +
           '<div class="flex-1 min-w-0"><div class="text-[11px] font-bold truncate">' + esc(p.note || 'بدون ملاحظة') + '</div>' + tag(p.status) + '</div>' +
-          (p.status !== 'ok' ? '<button type="button" onclick="deleteProofPhoto(\'' + esc(p.id) + '\')" class="' + btn + 'bg-rose-600/10 text-rose-800 border-rose-300 shrink-0">حذف</button>' : '') + '</div>').join('') +
+          '</div>').join('') +
         '</div>';
     }
 
+    const proofCount = cid => allProofs.filter(p => p.challengeId === cid && p.uid === myUid).length;
+    async function addLimitedProof(data) {
+      const base = data.challengeId + '_' + myUid + '_';
+      const slot = [1, 2].find(n => !allProofs.some(p => p.id === base + n));
+      if (proofCount(data.challengeId) >= 2 || !slot) throw new Error('وصلت الحد: مرفقين بس');
+      await setDoc(doc(db, PROOF_COL, base + slot), data);
+    }
     window.pickProofPhoto = function (cid, inp) {
       const f = inp.files && inp.files[0]; inp.value = '';
       if (!f) return;
@@ -5659,10 +5667,10 @@
       const d = proofDrafts[cid];
       if (!d || !myUid || !state.user) return;
       if (d.img.length > 900000) { alert('الصورة كبيرة، دوّرها أو صوّرها من جديد.'); return; }
-      if (allProofs.filter(p => p.challengeId === cid && p.uid === myUid && p.status !== 'rejected').length >= 4) { alert('وصلت الحد الأقصى من الصور، احذف وحدة حتى ترفع غيرها.'); return; }
+      if (proofCount(cid) >= 2) { alert('وصلت الحد: مرفقين بس.'); return; }
       const note = ((document.getElementById('pnote_' + cid) || {}).value || '').trim().slice(0, 160);
       try {
-        await addDoc(collection(db, PROOF_COL), { challengeId: cid, uid: myUid, name: state.user.name, note: note, img: d.img, status: 'pending', ts: Date.now() });
+        await addLimitedProof({ challengeId: cid, uid: myUid, name: state.user.name, note: note, img: d.img, status: 'pending', ts: Date.now() });
         delete proofDrafts[cid];
         renderChallenges();
       } catch (err) { alert('تعذر إرسال الصورة: ' + (err.message || err)); }
@@ -6273,7 +6281,7 @@
       rd.onload = () => fitProofImage(rd.result, false, async url => {
         if (url.length > 900000) { alert('الصورة كبيرة، صوّرها من جديد.'); return; }
         try {
-          await addDoc(collection(db, PROOF_COL), { challengeId: FS.id, kind: 'focus', uid: myUid, name: state.user.name, note: 'مرفق جلسة تركيز', img: url, status: 'pending', ts: Date.now() });
+          await addLimitedProof({ challengeId: FS.id, kind: 'focus', uid: myUid, name: state.user.name, note: 'مرفق جلسة تركيز', img: url, status: 'pending', ts: Date.now() });
           FS.photos++; const earn = FS.photos <= FS.hours; if (earn) fsPts(FS_PHOTO);
           fsSave(); fsPush(); fsDraw(); showCheerMessage(earn ? '📸 وصلت الصورة للأدمن +' + FS_PHOTO + ' نقطة' : '📸 وصلت الصورة للأدمن');
         } catch (err) { alert('تعذر إرسال الصورة: ' + (err.message || err)); }
