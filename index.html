@@ -5933,13 +5933,14 @@
 
     /* ---------- الإعداد داخل بطاقة ساحة التحدي (اختيار الصديق بالآيدي موجود فوق) ---------- */
     window.fsSet = (k, v) => { fsCfg[k] = v; fsRenderCfg(); };
+    window.fsStep = d => { fsCfg.h = Math.max(1, Math.min(12, fsCfg.h + d)); fsRenderCfg(); };
     function fsRenderCfg() {
       const b = document.getElementById('fsCfgBox'); if (!b) return;
       const chip = (k, v, t) => `<button type="button" onclick="fsSet('${k}',${v})" class="h-9 px-4 rounded-full border border-gold/60 text-sm font-black active:scale-95 transition ${fsCfg[k] === v ? 'bg-navy text-goldBright' : 'bg-cream text-navy'}">${t}</button>`;
       const step = (n, t) => `<span class="flex items-center gap-2 text-sm font-black"><span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-gold text-navyDeep text-xs font-black">${n}</span> ${t}</span>`;
       const btn = 'w-12 h-12 rounded-2xl bg-cream text-navy border border-gold/60 text-2xl font-black active:scale-95 transition';
       b.innerHTML = `<div class="space-y-2">${step(2, 'كم ساعة دراسة؟')}
-        <div class="flex items-center gap-2"><button type="button" onclick="fsSet('h',Math.min(12,fsCfg.h+1))" class="${btn}">+</button><div class="flex-1 h-12 rounded-2xl bg-cream text-navy border border-gold/60 text-2xl font-black flex items-center justify-center">${fsCfg.h}</div><button type="button" onclick="fsSet('h',Math.max(1,fsCfg.h-1))" class="${btn}">−</button></div>
+        <div class="flex items-center gap-2"><button type="button" onclick="fsStep(1)" class="${btn}">+</button><div class="flex-1 h-12 rounded-2xl bg-cream text-navy border border-gold/60 text-2xl font-black flex items-center justify-center">${fsCfg.h}</div><button type="button" onclick="fsStep(-1)" class="${btn}">−</button></div>
         <div class="flex flex-wrap gap-2 justify-center">${[1, 2, 3, 5, 8].map(v => chip('h', v, v + ' س')).join('')}</div></div>
         <div class="space-y-2">${step(3, 'كم استراحة تريد؟')}<div class="flex flex-wrap gap-2 justify-center">${[0, 1, 2, 3, 4].map(v => chip('b', v, v === 0 ? 'بدون' : v)).join('')}</div>
         ${fsCfg.b ? `<div class="flex flex-wrap gap-2 justify-center items-center"><span class="text-[11px] font-extrabold opacity-75">مدة كل استراحة:</span>${[5, 10, 15, 20].map(v => chip('l', v, v + ' د')).join('')}</div>` : ''}</div>
