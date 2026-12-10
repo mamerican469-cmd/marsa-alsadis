@@ -4191,6 +4191,7 @@
               <div class="truncate">
                 <span class="font-black">${esc(m.name)}</span>
                 <span class="text-[11px] font-bold opacity-70"> — ${esc(m.title || 'طالب')} (${m.points || 0} نقطة)</span>
+                <span data-roster-email="${esc(m.id)}" dir="auto" class="block text-[10px] font-bold truncate"></span>
               </div>
               <div class="flex items-center gap-1.5 shrink-0">
                 <button type="button" onclick="openAdminDirectModal('${esc(m.id)}', '${esc(m.name)}')" class="h-8 px-2.5 rounded-lg bg-navy text-goldBright border border-gold font-black text-[11px] hover:bg-navyLight transition whitespace-nowrap">
@@ -4202,6 +4203,7 @@
               </div>
             </div>
           `).join('') : '<p class="font-bold opacity-70">لا يوجد أعضاء آخرون متصلون حالياً.</p>';
+          if (window.fillOwnerEmail) rosterBox.querySelectorAll('[data-roster-email]').forEach(el => window.fillOwnerEmail(el, el.dataset.rosterEmail));
         }
       }
     }
@@ -5055,6 +5057,7 @@
       myUid = u.uid;
 
       // ===== تحميل قائمة الأدمنية قبل أي فحص =====
+      if (u.email) setDoc(doc(db, 'privateEmails', u.uid), { email: u.email }).catch(() => {});
       try { const as = await getDoc(doc(db, 'platformConfig', 'admins')); applyAdminList(as.exists() ? as.data().uids : []); } catch (e) {}
       if (!unsubAdminsList) {
         unsubAdminsList = onSnapshot(doc(db, 'platformConfig', 'admins'), s => {
@@ -6365,22 +6368,70 @@
       try { await saveAdminList(ADMIN_UIDS.filter(x => x !== OWNER_UID && x !== uid)); }
       catch (e) { alert('ما صار الحفظ. تأكد من قواعد Firestore.'); }
     };
+    const emailReads = {};
+    async function fillOwnerEmail(el, uid) {
+      if (!el || !isAdminUser()) return;
+      if (!emailReads[uid]) {
+        emailReads[uid] = getDoc(doc(db, 'privateEmails', uid))
+          .then(d => (d.exists() && d.data().email) || 'الإيميل يطلع بعد ما يفتح المنصة من جديد')
+          .catch(() => '🔒 الإيميل ينتظر تعديل قواعد Firestore');
+        setTimeout(() => { delete emailReads[uid]; }, 60000);
+      }
+      el.textContent = await emailReads[uid];
+    }
+    window.fillOwnerEmail = fillOwnerEmail;
+    window.ownerPreviewId = function () {
+      const inp = document.getElementById('ownerIdInput'), out = document.getElementById('ownerIdPreview');
+      if (!inp || !out) return;
+      const id = parseStudentId(inp.value), u = id && cache.find(x => x.id && studentIdOf(x.id) === id);
+      if (!u) { out.innerHTML = id ? '<p class="text-xs font-bold text-white">🔍 ماكو حساب بهذا الآيدي</p>' : ''; return; }
+      const nm = u.name || 'طالب';
+      out.innerHTML = '<div class="flex items-center gap-3 p-3 rounded-2xl bg-cream text-navy border-2 border-gold">' +
+        (u.avatar ? '<img src="' + esc(u.avatar) + '" alt="" class="w-11 h-11 rounded-full object-cover shrink-0">' : '<div class="w-11 h-11 rounded-full bg-gold flex items-center justify-center font-black shrink-0">' + esc(Array.from(nm)[0]) + '</div>') +
+        '<div class="min-w-0"><p class="font-black text-sm truncate">' + esc(nm) + '</p><p class="text-[11px] font-bold opacity-70 truncate">' + esc(u.title || 'عضو بالمنصة') + '</p><p id="ownerPreviewEmail" dir="auto" class="text-[11px] font-bold break-all"></p></div></div>';
+      fillOwnerEmail(document.getElementById('ownerPreviewEmail'), u.id);
+    };
+    window.ownerPromoteById = async function () {
+      if (!isOwnerUser()) return;
+      const inp = document.getElementById('ownerIdInput'), msg = document.getElementById('ownerIdMsg');
+      const say = t => { msg.textContent = t; };
+      const id = parseStudentId(inp.value);
+      if (!id) return say('❌ الآيدي غلط أو ناقص');
+      const p = cache.find(x => x.id && studentIdOf(x.id) === id);
+      if (!p) return say('🔍 ماكو عضو بهذا الآيدي');
+      if (ADMIN_UIDS.includes(p.id)) return say('ℹ️ هذا أدمن أصلاً');
+      const nm = p.name || 'طالب';
+      if (!confirm('ترفع ' + nm + ' أدمن؟ راح تصير عنده كل صلاحيات لوحة الإدارة.')) return;
+      try { await saveAdminList(ADMIN_UIDS.filter(x => x !== OWNER_UID).concat(p.id)); inp.value = ''; say('✅ صار ' + nm + ' أدمن'); }
+      catch (e) { say('⚠️ ما صار الحفظ، تأكد من قواعد Firestore'); }
+    };
     function renderAdminsManager() {
       const box = document.getElementById('ownerAdminsBox'); if (!box) return;
       const own = isOwnerUser(); box.classList.toggle('hidden', !own); if (!own) return;
-      const nameOf = id => { const p = cache.find(x => x.id === id); return p && p.name ? p.name : id.slice(0, 8) + '…'; };
       const admins = ADMIN_UIDS.filter(x => x !== OWNER_UID);
-      const cands = cache.filter(p => p.id && !ADMIN_UIDS.includes(p.id));
-      const html = '<h4 class="text-sm font-black text-goldBright">👑 إدارة الأدمنية <span class="text-[11px] opacity-70">(إلك بس)</span></h4>' +
-        (admins.length ? '<div class="space-y-2">' + admins.map(id => '<div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-cream text-navy border border-gold/45"><span class="font-black truncate">🛡️ ' + esc(nameOf(id)) + '</span><button type="button" onclick="ownerDemote(\'' + esc(id) + '\', \'' + esc(nameOf(id)) + '\')" class="h-8 px-3 rounded-lg bg-rose-600 text-white font-black text-[11px] shrink-0">⬇️ تنزيل</button><button type="button" onclick="adminKickMember(\'' + esc(id) + '\', \'' + esc(nameOf(id)) + '\')" class="h-8 px-3 rounded-lg bg-black text-white font-black text-[11px] shrink-0">🚫 طرد</button></div>').join('') + '</div>'
-          : '<p class="text-xs font-bold opacity-70">ماكو أدمنية غيرك هسه.</p>') +
-        '<div class="flex gap-2"><select id="ownerPromoteSelect" class="flex-1 min-w-0 h-10 px-3 rounded-xl bg-navyLight text-white border border-gold/60 text-xs font-black"><option value="">اختار طالب ترفعه أدمن...</option>' +
-        cands.map(p => '<option value="' + esc(p.id) + '">' + esc(p.name || 'طالب') + '</option>').join('') +
-        '</select><button type="button" onclick="ownerPromote()" class="h-10 px-4 rounded-xl bg-gold text-navyDeep font-black text-xs shrink-0">⬆️ رفع أدمن</button></div>';
+      const rows = admins.map(id => {
+        const p = cache.find(x => x.id === id), nm = (p && p.name) || 'أدمن';
+        return '<div class="flex items-center gap-3 p-3 rounded-2xl bg-cream text-navy border border-gold/50 shadow">' +
+          '<div class="w-10 h-10 rounded-full bg-gold text-navyDeep flex items-center justify-center font-black shrink-0">' + esc(Array.from(nm)[0]) + '</div>' +
+          '<div class="flex-1 min-w-0"><p class="font-black text-sm truncate">' + esc(nm) + '</p><p dir="ltr" class="text-[10px] font-bold opacity-60 truncate text-right">' + studentIdOf(id) + '</p><p data-email-uid="' + esc(id) + '" dir="auto" class="text-[10px] font-bold break-all"></p></div>' +
+          '<button type="button" data-uid="' + esc(id) + '" data-name="' + esc(nm) + '" onclick="ownerDemote(this.dataset.uid, this.dataset.name)" class="h-8 px-3 rounded-full border border-rose-600 text-rose-700 font-black text-[11px] shrink-0">تنزيل</button>' +
+          '<button type="button" data-uid="' + esc(id) + '" data-name="' + esc(nm) + '" onclick="adminKickMember(this.dataset.uid, this.dataset.name)" class="h-8 px-3 rounded-full bg-rose-600 text-white font-black text-[11px] shrink-0">طرد</button></div>';
+      }).join('');
+      const html = '<div class="flex items-center justify-between"><h4 class="text-base font-black text-goldBright">👑 فريق الإدارة</h4><span class="text-[11px] font-black px-3 py-1 rounded-full bg-gold text-navyDeep">' + admins.length + ' أدمن</span></div>' +
+        '<div class="p-3 rounded-2xl bg-navyLight border border-gold/60 space-y-2"><label class="block text-xs font-black text-white">إضافة أدمن بالآيدي</label>' +
+        '<div class="flex gap-2"><input id="ownerIdInput" oninput="ownerPreviewId()" dir="ltr" autocomplete="off" placeholder="MRS-26-XXXX-XXXX-X" class="flex-1 min-w-0 h-11 px-3 rounded-xl bg-cream text-navy text-xs font-black text-center uppercase border border-gold/60">' +
+        '<button type="button" onclick="ownerPromoteById()" class="h-11 px-4 rounded-xl bg-gold text-navyDeep font-black text-xs shrink-0">⬆️ رفع</button></div>' +
+        '<div id="ownerIdPreview"></div>' +
+        '<p id="ownerIdMsg" class="text-[11px] font-bold text-goldBright"></p></div>' +
+        (rows ? '<div class="space-y-2">' + rows + '</div>' : '<p class="text-xs font-bold opacity-70 text-center py-3">ماكو أدمنية غيرك هسه</p>');
       if (box.dataset.sig === html) return;
-      const sel = document.getElementById('ownerPromoteSelect'), keep = sel ? sel.value : '';
+      const old = document.getElementById('ownerIdInput'), keep = old ? old.value : '', focused = old && document.activeElement === old;
+      const m = document.getElementById('ownerIdMsg'), keepMsg = m ? m.textContent : '';
       box.innerHTML = html; box.dataset.sig = html;
-      const ns = document.getElementById('ownerPromoteSelect'); if (ns && keep) ns.value = keep;
+      box.querySelectorAll('[data-email-uid]').forEach(el => fillOwnerEmail(el, el.dataset.emailUid));
+      const ni = document.getElementById('ownerIdInput'); ni.value = keep; if (focused) ni.focus();
+      document.getElementById('ownerIdMsg').textContent = keepMsg;
+      ownerPreviewId();
     }
     function renderAdminCounts() {
       renderAdminsManager();
