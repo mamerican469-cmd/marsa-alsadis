@@ -1117,12 +1117,12 @@
       <div class="app-card p-5 space-y-4" id="newChallengeCard">
         <div class="flex items-start justify-between gap-2">
           <div>
-            <h3 class="text-lg font-black">⚔️ ساحة التحدي</h3>
-            <p class="text-[11px] font-bold opacity-70 mt-0.5">تحدَّ صديقك بساعات الدراسة هذا الأسبوع</p>
+            <h3 class="text-lg font-black">🎯 جلسة تركيز</h3>
+            <p class="text-[11px] font-bold opacity-70 mt-0.5">ادرس ويا صديقك بنفس الوقت وثّقوا بصورة للأدمن واكسبوا نقاط</p>
           </div>
-          <span class="text-[10px] font-extrabold px-2.5 py-1 rounded-full bg-cream text-navy border border-gold/50 shrink-0">حذف تلقائي بعد الانتهاء</span>
+          <span class="text-[10px] font-extrabold px-2.5 py-1 rounded-full bg-cream text-navy border border-gold/50 shrink-0">بين شخصين</span>
         </div>
-        <form onsubmit="sendChallenge(event)" class="space-y-4">
+        <form onsubmit="fsInvite(event)" class="space-y-4">
           <input type="hidden" id="challengeTarget" value="" />
           <div class="rounded-2xl p-3 bg-navy/70 border-2 border-gold/60 flex items-center gap-3">
             <div class="flex-1 min-w-0">
@@ -1133,7 +1133,7 @@
           </div>
           <div class="space-y-2">
             <div class="flex items-center justify-between gap-2">
-              <span class="flex items-center gap-2 text-sm font-black"><span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-gold text-navyDeep text-xs font-black">1</span> اختر خصمك</span>
+              <span class="flex items-center gap-2 text-sm font-black"><span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-gold text-navyDeep text-xs font-black">1</span> اختر شريك الجلسة</span>
               <span id="challengePickerLabel" class="text-[11px] font-black px-2.5 py-0.5 rounded-full bg-navy text-goldBright border border-gold">لم تختر أحداً</span>
             </div>
             <div class="flex gap-2">
@@ -1143,19 +1143,12 @@
             <p id="challengeIdMsg" class="text-[11px] font-bold opacity-80 min-h-[1rem]"></p>
             <div id="challengePickerPanel" class="grid grid-cols-2 gap-2 max-h-72 overflow-y-auto p-0.5"></div>
           </div>
-          <div class="space-y-2">
-            <span class="flex items-center gap-2 text-sm font-black"><span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-gold text-navyDeep text-xs font-black">2</span> كم ساعة دراسة؟</span>
-            <div class="flex items-center gap-2">
-              <button type="button" aria-label="زيادة ساعة" onclick="(function(i){i.value=Math.min(60,(parseInt(i.value,10)||1)+1)})(document.getElementById('challengeHours'))" class="w-12 h-12 rounded-2xl bg-cream text-navy border border-gold/60 text-2xl font-black active:scale-95 transition">+</button>
-              <input id="challengeHours" type="number" inputmode="numeric" min="1" max="60" value="5" required aria-label="عدد الساعات" class="flex-1 min-w-0 h-12 px-2 rounded-2xl bg-cream text-navy border border-gold/60 text-2xl font-black text-center" />
-              <button type="button" aria-label="تنقيص ساعة" onclick="(function(i){i.value=Math.max(1,(parseInt(i.value,10)||2)-1)})(document.getElementById('challengeHours'))" class="w-12 h-12 rounded-2xl bg-cream text-navy border border-gold/60 text-2xl font-black active:scale-95 transition">−</button>
-            </div>
-            <div class="flex flex-wrap gap-2 justify-center"><button type="button" onclick="document.getElementById('challengeHours').value=3" class="h-9 px-4 rounded-full bg-cream text-navy border border-gold/60 text-sm font-black active:scale-95 transition">3 س</button><button type="button" onclick="document.getElementById('challengeHours').value=5" class="h-9 px-4 rounded-full bg-cream text-navy border border-gold/60 text-sm font-black active:scale-95 transition">5 س</button><button type="button" onclick="document.getElementById('challengeHours').value=8" class="h-9 px-4 rounded-full bg-cream text-navy border border-gold/60 text-sm font-black active:scale-95 transition">8 س</button><button type="button" onclick="document.getElementById('challengeHours').value=10" class="h-9 px-4 rounded-full bg-cream text-navy border border-gold/60 text-sm font-black active:scale-95 transition">10 س</button><button type="button" onclick="document.getElementById('challengeHours').value=15" class="h-9 px-4 rounded-full bg-cream text-navy border border-gold/60 text-sm font-black active:scale-95 transition">15 س</button></div>
-          </div>
-          <button type="submit" class="w-full h-12 rounded-2xl bg-gold text-navyDeep font-black text-base shadow active:scale-[0.98] transition">⚔️ أرسل التحدي</button>
-          <p class="text-[11px] font-bold opacity-70 text-center">🤝 يوصل التحدي للصديق، وما يبدأ إلا إذا وافق عليه.</p>
+          <div id="fsCfgBox" class="space-y-4"></div>
+          <button type="submit" class="w-full h-12 rounded-2xl bg-gold text-navyDeep font-black text-base shadow active:scale-[0.98] transition">🎯 أرسل دعوة الجلسة</button>
+          <p class="text-[11px] font-bold opacity-70 text-center">🤝 توصل الدعوة للصديق، وما تبدأ الجلسة إلا إذا وافق عليها.</p>
         </form>
-        <div id="challengeList" class="space-y-3"></div>
+        <div id="fsMine" class="space-y-2"></div>
+        <div id="challengeList" class="hidden"></div>
       </div>
 
       <div class="app-card p-5 space-y-3">
@@ -5740,7 +5733,7 @@
       const peer = state.peers.find(p => !ADMIN_UIDS.includes(p.id) && studentIdOf(p.id) === id);
       if (!peer) { say('🔍 ماكو طالب بهذا الآيدي.'); return; }
       document.getElementById('challengeTarget').value = peer.id;
-      say(peer.status === 'active' ? '✅ تم اختيار ' + peer.name + '، حدد الساعات وأرسل التحدي.' : '⚠️ ' + peer.name + ' مو متفاعل هسه، التحدي ينقبل بس إذا كان متفاعل.');
+      say(peer.status === 'active' ? '✅ تم اختيار ' + peer.name + '، حدد الساعات والاستراحات وأرسل الدعوة.' : '⚠️ ' + peer.name + ' مو متفاعل هسه، الدعوة تنقبل بس إذا كان متفاعل.');
       renderChallenges();
     };
 
@@ -5903,32 +5896,26 @@
       setInterval(simsimTidbit, 8 * 60 * 1000);
     })();
 
-    /* ===== جلسة تركيز موثّقة (ساعات + استراحات + تحقق حضور + صور للأدمن + نقاط) ===== */
-    const FS_COL = 'focusSessions', FS_KEY = 'fsLocal', FS_CHECK_MS = 5 * 60 * 1000, FS_FULL = 12, FS_PHOTO = 2, FS_MISS = 1;
-    let FS = null, fsTimer = null, fsBeat = 0, fsUnsub = null, fsAdminUnsub = null, fsAll = [], fsSeen = { msg: 0, force: 0 }, fsResumed = false;
-    const fsCfg = { h: 2, b: 2, l: 10 }, fsOpenAdmin = new Set();
+    /* ===== جلسة تركيز بين شخصين (بدل ساحة التحدي) ===== */
+    const FS_COL = 'focusSessions', FS_KEY = 'fsLocal2', FS_CHECK_MS = 5 * 60 * 1000, FS_FULL = 12, FS_PHOTO = 2, FS_MISS = 1;
+    let FS = null, fsTimer = null, fsBeat = 0, fsMineUnsub = null, fsDocs = [], fsCur = null, fsAdminUnsub = null, fsAll = [], fsSeen = { msg: 0, force: 0 };
+    const fsCfg = { h: 2, b: 2, l: 10 }, fsOpenAdmin = new Set(), fsDismissed = new Set();
     const fsFmt = s => { s = Math.max(0, Math.floor(s)); return String(Math.floor(s / 3600)).padStart(2, '0') + ':' + String(Math.floor(s % 3600 / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); };
     const fsSave = () => { try { localStorage.setItem(FS_KEY, JSON.stringify(FS)); } catch (e) {} };
+    const fsFinished = p => !!p && (p.status === 'done' || p.status === 'quit');
 
-    async function fsPush(extra) {
+    async function fsPush(meExtra, top) {
       if (!FS || !myUid || !state.user) return;
-      try {
-        await setDoc(doc(db, FS_COL, FS.id), Object.assign({
-          uid: myUid, name: state.user.name, hours: FS.hours, breaks: FS.breaks, breakLen: FS.breakLen, breaksUsed: FS.breaksUsed,
-          studySec: Math.floor(FS.studySec), status: FS.status, checks: FS.checks, photos: FS.photos, pts: FS.pts, startedAt: FS.startedAt, lastSeen: Date.now()
-        }, extra || {}), { merge: true });
-      } catch (e) { console.warn('focus push', e); }
+      const me = Object.assign({ name: state.user.name, studySec: Math.floor(FS.studySec), breaksUsed: FS.breaksUsed, status: FS.status, checks: FS.checks, photos: FS.photos, pts: FS.pts, startedAt: FS.startedAt, lastSeen: Date.now() }, meExtra || {});
+      try { await updateDoc(doc(db, FS_COL, FS.id), Object.assign({ ['p.' + myUid]: me }, top || {})); } catch (e) { console.warn('focus push', e); }
     }
     function fsPts(d) { state.points = Math.max(0, (state.points || 0) + d); FS.pts += d; persist(); fbSyncNow(); }
     function fsNotify(t, b) { try { if ('Notification' in window && Notification.permission === 'granted') new Notification(t, { body: b }); } catch (e) {} }
     if (!document.getElementById('fsCss')) { const st = document.createElement('style'); st.id = 'fsCss'; st.textContent = `
       #fsOv{background:radial-gradient(circle at top right,#14294A 0%,#091324 55%,#050B14 100%)}
-      #fsOv .fs-card{background:rgba(255,255,255,.06);border:1px solid rgba(198,156,78,.45);border-radius:22px;padding:16px}
+      #fsOv .fs-card{background:rgba(255,255,255,.06);border:1px solid rgba(198,156,78,.45);border-radius:22px;padding:14px}
       #fsOv .fs-gold{background:linear-gradient(135deg,#E5C37A,#C69C4E);color:#060F1D;font-weight:900;border-radius:18px;box-shadow:0 8px 22px -8px rgba(198,156,78,.7)}
       #fsOv .fs-ghost{background:rgba(255,255,255,.08);border:1px solid rgba(198,156,78,.5);color:#fff;border-radius:18px;font-weight:800}
-      #fsOv .fs-num{width:30px;height:30px;border-radius:50%;background:#C69C4E;color:#060F1D;font-weight:900;display:flex;align-items:center;justify-content:center;flex-shrink:0}
-      #fsOv .fs-chip{height:42px;padding:0 18px;border-radius:999px;border:1px solid rgba(198,156,78,.55);background:rgba(255,255,255,.08);color:#fff;font-weight:800;font-size:14px}
-      #fsOv .fs-chip.on{background:#C69C4E;color:#060F1D}
       #fsOv .fs-stat{flex:1;border-radius:16px;background:rgba(255,255,255,.07);border:1px solid rgba(198,156,78,.25);padding:9px 2px;text-align:center}
       #fsOv .fs-stat b{display:block;font-size:18px;font-weight:900;color:#E5C37A}
       #fsOv .fs-stat span{font-size:10px;font-weight:700;opacity:.75}
@@ -5942,39 +5929,100 @@
       if (!ov) { ov = document.createElement('div'); ov.id = 'fsOv'; ov.dir = 'rtl'; ov.style.cssText = 'position:fixed;inset:0;z-index:9000;overflow-y:auto;color:#fff;padding:16px 16px 36px;font-family:inherit'; document.body.appendChild(ov); }
       ov.innerHTML = html; return ov;
     }
-    const fsClose = () => { const o = document.getElementById('fsOv'); if (o) o.remove(); };
+    window.fsClose = () => { const o = document.getElementById('fsOv'); if (o) o.remove(); };
 
-    /* ---------- الإعداد ---------- */
-    const fsChip = (k, v, label) => `<button type="button" onclick="fsSet('${k}',${v})" class="fs-chip ${fsCfg[k] === v ? 'on' : ''}">${label}</button>`;
-    window.fsSet = (k, v) => { fsCfg[k] = v; fsSetup(); };
-    window.fsOpenSetup = function () {
-      if (!state.user || !myUid) { alert('سجّل دخول أولاً.'); return; }
-      if (FS) { fsShow(); return; }
-      fsSetup();
-    };
-    const fsStep = (n, t) => `<div class="flex items-center gap-2.5 mb-3"><span class="fs-num">${n}</span><span class="text-base font-black">${t}</span></div>`;
-    function fsSetup() {
-      const brk = fsCfg.b * fsCfg.l;
-      fsOv(`<div class="max-w-md mx-auto space-y-4">
-        <div class="flex items-center justify-between"><div><div class="text-[11px] font-extrabold text-goldBright">✦ مرسى السادس</div><h2 class="text-2xl font-black">🎯 جلسة تركيز</h2></div><button onclick="fsClose()" class="fs-ghost h-10 px-4 text-xs">✕ إغلاق</button></div>
-        <div class="flex gap-2"><div class="fs-stat"><b>+${FS_FULL}</b><span>إكمال الجلسة</span></div><div class="fs-stat"><b>+${FS_PHOTO}</b><span>كل مرفق</span></div><div class="fs-stat"><b style="color:#FB7185">−${FS_MISS}</b><span>غياب عن التنبيه</span></div></div>
-        <div class="fs-card">${fsStep(1, 'كم ساعة دراسة؟')}
-          <div class="flex items-center gap-2 mb-3"><button onclick="fsSet('h',Math.min(12,fsCfg.h+1))" class="fs-ghost w-14 h-14 text-2xl">+</button>
-          <div class="flex-1 h-14 rounded-2xl bg-cream text-navy flex items-center justify-center text-3xl font-black">${fsCfg.h}<span class="text-sm font-extrabold mr-2">ساعة</span></div>
-          <button onclick="fsSet('h',Math.max(1,fsCfg.h-1))" class="fs-ghost w-14 h-14 text-2xl">−</button></div>
-          <div class="flex flex-wrap gap-2 justify-center">${[1, 2, 3, 5, 8].map(v => fsChip('h', v, v + ' س')).join('')}</div></div>
-        <div class="fs-card">${fsStep(2, 'كم استراحة تريد؟')}<div class="flex flex-wrap gap-2 justify-center">${[0, 1, 2, 3, 4].map(v => fsChip('b', v, v === 0 ? 'بدون' : v)).join('')}</div>
-          ${fsCfg.b ? `<div class="mt-4 pt-4" style="border-top:1px solid rgba(198,156,78,.3)"><div class="text-sm font-extrabold mb-2">⏳ مدة كل استراحة</div><div class="flex flex-wrap gap-2 justify-center">${[5, 10, 15, 20].map(v => fsChip('l', v, v + ' د')).join('')}</div></div>` : ''}</div>
-        <div class="fs-card text-center text-sm font-bold leading-7">📖 ${fsCfg.h} ساعة دراسة${fsCfg.b ? ` + ☕ ${brk} دقيقة استراحة (${fsCfg.b} × ${fsCfg.l})` : ''}<br><span class="text-[11px] opacity-75">🔔 تنبيه حضور كل ساعة · 📸 صورة للأدمن للتوثيق</span></div>
-        <button onclick="fsStart()" class="fs-gold w-full h-14 text-base">▶ ابدأ الجلسة</button></div>`);
+    /* ---------- الإعداد داخل بطاقة ساحة التحدي (اختيار الصديق بالآيدي موجود فوق) ---------- */
+    window.fsSet = (k, v) => { fsCfg[k] = v; fsRenderCfg(); };
+    function fsRenderCfg() {
+      const b = document.getElementById('fsCfgBox'); if (!b) return;
+      const chip = (k, v, t) => `<button type="button" onclick="fsSet('${k}',${v})" class="h-9 px-4 rounded-full border border-gold/60 text-sm font-black active:scale-95 transition ${fsCfg[k] === v ? 'bg-navy text-goldBright' : 'bg-cream text-navy'}">${t}</button>`;
+      const step = (n, t) => `<span class="flex items-center gap-2 text-sm font-black"><span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-gold text-navyDeep text-xs font-black">${n}</span> ${t}</span>`;
+      const btn = 'w-12 h-12 rounded-2xl bg-cream text-navy border border-gold/60 text-2xl font-black active:scale-95 transition';
+      b.innerHTML = `<div class="space-y-2">${step(2, 'كم ساعة دراسة؟')}
+        <div class="flex items-center gap-2"><button type="button" onclick="fsSet('h',Math.min(12,fsCfg.h+1))" class="${btn}">+</button><div class="flex-1 h-12 rounded-2xl bg-cream text-navy border border-gold/60 text-2xl font-black flex items-center justify-center">${fsCfg.h}</div><button type="button" onclick="fsSet('h',Math.max(1,fsCfg.h-1))" class="${btn}">−</button></div>
+        <div class="flex flex-wrap gap-2 justify-center">${[1, 2, 3, 5, 8].map(v => chip('h', v, v + ' س')).join('')}</div></div>
+        <div class="space-y-2">${step(3, 'كم استراحة تريد؟')}<div class="flex flex-wrap gap-2 justify-center">${[0, 1, 2, 3, 4].map(v => chip('b', v, v === 0 ? 'بدون' : v)).join('')}</div>
+        ${fsCfg.b ? `<div class="flex flex-wrap gap-2 justify-center items-center"><span class="text-[11px] font-extrabold opacity-75">مدة كل استراحة:</span>${[5, 10, 15, 20].map(v => chip('l', v, v + ' د')).join('')}</div>` : ''}</div>
+        <p class="text-[11px] font-bold opacity-75 text-center leading-6">🏆 إكمال الجلسة <b>+${FS_FULL}</b> · 📸 كل مرفق صورة للأدمن <b>+${FS_PHOTO}</b> · 🔔 تنبيه حضور كل ساعة (إذا ما رديت خلال 5 دقايق <b>−${FS_MISS}</b>)</p>`;
     }
-    window.fsStart = function () {
-      const now = Date.now();
-      FS = { id: 'fs_' + myUid.slice(0, 6) + '_' + now, hours: fsCfg.h, breaks: fsCfg.b, breakLen: fsCfg.l, studySec: 0, breaksUsed: 0, onBreak: false, breakEnd: 0, status: 'active', checks: [], checkK: 0, check: null, photos: 0, pts: 0, startedAt: now, last: now };
-      fsSave(); fsPush(); fsListen(); fsShow(); fsRun();
-      try { if ('Notification' in window && Notification.permission === 'default') Notification.requestPermission(); } catch (e) {}
+
+    /* ---------- الدعوة والقبول ---------- */
+    window.fsInvite = async function (e) {
+      if (e) e.preventDefault();
+      if (!myUid || !state.user) { alert('سجّل دخول أولاً.'); return; }
+      if (FS) { fsShow(); return; }
+      const tid = document.getElementById('challengeTarget').value, t = state.peers.find(p => p.id === tid);
+      if (!t) { alert('اختر صديق متفاعل للجلسة أولاً.'); return; }
+      try {
+        await addDoc(collection(db, FS_COL), { type: 'duo', players: [myUid, tid], fromUid: myUid, fromName: state.user.name, toUid: tid, toName: t.name, hours: fsCfg.h, breaks: fsCfg.b, breakLen: fsCfg.l, status: 'pending', createdAt: Date.now(), p: {} });
+        showCheerMessage('🎯 انرسلت الدعوة لـ ' + t.name + '، تبدأ الجلسة إذا وافق');
+        try { if ('Notification' in window && Notification.permission === 'default') Notification.requestPermission(); } catch (e2) {}
+      } catch (err) { alert('تعذر إرسال الدعوة: ' + (err.message || err)); }
     };
-    function fsRun() { clearInterval(fsTimer); fsTimer = setInterval(fsTick, 1000); }
+    window.fsAccept = async id => { try { await updateDoc(doc(db, FS_COL, id), { status: 'active', acceptedAt: Date.now() }); } catch (e) { alert('تعذر القبول: ' + (e.message || e)); } };
+    window.fsDecline = async id => { fsDismissed.add(id); fsClose(); try { await updateDoc(doc(db, FS_COL, id), { status: 'declined' }); } catch (e) {} };
+    window.fsCancelInvite = async id => { try { await updateDoc(doc(db, FS_COL, id), { status: 'cancelled' }); } catch (e) {} };
+    window.fsLater = id => { fsDismissed.add(id); fsClose(); };
+    window.fsEnter = id => { const d = fsDocs.find(x => x.id === id); if (d && !FS) fsStartFromDoc(d); else if (FS) fsShow(); };
+
+    function fsInviteModal(d) {
+      fsOv(`<div class="max-w-md mx-auto text-center space-y-4 pt-10"><div class="text-5xl">🎯</div><h2 class="text-2xl font-black text-goldBright">دعوة جلسة تركيز</h2>
+        <div class="fs-card text-sm font-bold leading-7"><b class="text-goldBright">${esc(d.fromName)}</b> يدعوك تدرسون سوا<br>📖 ${d.hours} ساعة · ☕ ${d.breaks} استراحة${d.breaks ? ' × ' + d.breakLen + ' د' : ''}<br><span class="text-[11px] opacity-75">كل واحد منكم يوثّق بصورة للأدمن ويحصل نقاطه</span></div>
+        <button onclick="fsAccept('${esc(d.id)}')" class="fs-gold w-full h-14 text-base">✅ قبول وابدأ</button>
+        <div class="grid grid-cols-2 gap-3"><button onclick="fsDecline('${esc(d.id)}')" class="fs-ghost h-12 text-sm">رفض</button><button onclick="fsLater('${esc(d.id)}')" class="fs-ghost h-12 text-sm">لاحقاً</button></div></div>`);
+      playAlertSound('rest_end'); fsNotify('🎯 مرسى السادس', d.fromName + ' يدعوك لجلسة تركيز');
+    }
+
+    /* ---------- تشغيل جلستي المحلية ---------- */
+    function fsStartFromDoc(d) {
+      let r = null; try { r = JSON.parse(localStorage.getItem(FS_KEY) || 'null'); } catch (e) {}
+      const p = (d.p && d.p[myUid]) || null, now = Date.now(), amFrom = d.fromUid === myUid;
+      if (r && r.id === d.id) { FS = r; FS.last = now; }
+      else FS = { id: d.id, hours: d.hours, breaks: d.breaks, breakLen: d.breakLen, studySec: p ? p.studySec || 0 : 0, breaksUsed: p ? p.breaksUsed || 0 : 0, onBreak: false, breakEnd: 0, status: 'active', checks: p ? p.checks || [] : [], checkK: 0, check: null, photos: p ? p.photos || 0 : 0, pts: p ? p.pts || 0 : 0, startedAt: p ? p.startedAt || now : now, last: now };
+      FS.partnerUid = amFrom ? d.toUid : d.fromUid; FS.partnerName = amFrom ? d.toName : d.fromName;
+      if (!r || r.id !== d.id) FS.checkK = Math.floor(FS.studySec / 3600);
+      fsCur = d; fsSave(); fsPush(); fsShow(); clearInterval(fsTimer); fsTimer = setInterval(fsTick, 1000);
+    }
+    function fsStartMine() {
+      if (fsMineUnsub || !myUid) return;
+      fsMineUnsub = onSnapshot(query(collection(db, FS_COL), where('players', 'array-contains', myUid)), s => {
+        fsDocs = s.docs.map(d => ({ id: d.id, ...d.data() })); fsReact(); renderFsMine();
+      }, e => console.warn('focus mine', e));
+    }
+    function fsReact() {
+      const now = Date.now();
+      if (FS) {
+        const cur = fsDocs.find(x => x.id === FS.id); if (cur) fsCur = cur;
+        if (cur && cur.status === 'cancelled') { clearInterval(fsTimer); FS = null; try { localStorage.removeItem(FS_KEY); } catch (e) {} fsClose(); alert('انلغت الجلسة.'); return; }
+        if (cur) {
+          if (cur.adminMsg && cur.adminMsg.ts > fsSeen.msg && (cur.adminMsg.to === myUid || cur.adminMsg.to === 'all')) {
+            fsSeen.msg = cur.adminMsg.ts; playAlertSound('rest_end');
+            const m = document.getElementById('fsMsg'); if (m) m.innerHTML = '<div class="rounded-2xl p-3 bg-gold text-navyDeep text-sm font-black">💬 الأدمن: ' + esc(cur.adminMsg.text) + '</div>';
+          }
+          const f = cur.forceCheck && cur.forceCheck[myUid];
+          if (f && f > fsSeen.force) { fsSeen.force = f; if (!FS.check) fsStartCheck('admin'); }
+        }
+        fsDraw(); return;
+      }
+      if (document.getElementById('fsOv')) return;
+      const act = fsDocs.find(x => x.status === 'active' && x.acceptedAt && now - x.acceptedAt < 16 * 3600000 && !fsFinished(x.p && x.p[myUid]));
+      if (act) { fsStartFromDoc(act); return; }
+      const inv = fsDocs.find(x => x.status === 'pending' && x.toUid === myUid && !fsDismissed.has(x.id) && now - x.createdAt < 24 * 3600000);
+      if (inv) fsInviteModal(inv);
+    }
+    function renderFsMine() {
+      const box = document.getElementById('fsMine'); if (!box) return;
+      const now = Date.now(), rows = [];
+      fsDocs.forEach(d => {
+        if (d.status === 'pending' && now - d.createdAt < 24 * 3600000) {
+          if (d.fromUid === myUid) rows.push(`<div class="rounded-2xl p-3 bg-cream text-navy border border-gold/50 flex items-center justify-between gap-2"><span class="text-xs font-black">⏳ بانتظار موافقة ${esc(d.toName)} · ${d.hours} س</span><button type="button" onclick="fsCancelInvite('${esc(d.id)}')" class="h-8 px-3 rounded-xl bg-rose-600/10 text-rose-800 border border-rose-300 text-[11px] font-black">إلغاء</button></div>`);
+          else rows.push(`<div class="rounded-2xl p-3 bg-cream text-navy border-2 border-gold flex items-center justify-between gap-2"><span class="text-xs font-black">🎯 ${esc(d.fromName)} يدعوك · ${d.hours} س</span><span class="flex gap-1.5"><button type="button" onclick="fsAccept('${esc(d.id)}')" class="h-8 px-3 rounded-xl bg-navy text-goldBright border border-gold text-[11px] font-black">قبول</button><button type="button" onclick="fsDecline('${esc(d.id)}')" class="h-8 px-3 rounded-xl bg-rose-600/10 text-rose-800 border border-rose-300 text-[11px] font-black">رفض</button></span></div>`);
+        } else if (d.status === 'active' && d.acceptedAt && now - d.acceptedAt < 16 * 3600000 && !fsFinished(d.p && d.p[myUid])) {
+          rows.push(`<button type="button" onclick="fsEnter('${esc(d.id)}')" class="w-full h-11 rounded-2xl bg-navy text-goldBright border border-gold font-black text-sm">▶ ادخل جلستك ويا ${esc(d.fromUid === myUid ? d.toName : d.fromName)}</button>`);
+        }
+      });
+      box.innerHTML = rows.join('');
+    }
 
     /* ---------- شاشة الجلسة ---------- */
     const FS_R = 100, FS_C = 2 * Math.PI * FS_R;
@@ -5986,6 +6034,7 @@
           <svg viewBox="0 0 240 240" width="250" height="250" style="transform:rotate(-90deg)"><circle cx="120" cy="120" r="${FS_R}" fill="rgba(255,255,255,.04)" stroke="rgba(255,255,255,.12)" stroke-width="12"/><circle id="fsRing" cx="120" cy="120" r="${FS_R}" fill="none" stroke="#E5C37A" stroke-width="12" stroke-linecap="round" stroke-dasharray="${FS_C}" stroke-dashoffset="${FS_C}" style="transition:stroke-dashoffset .9s linear"/></svg>
           <div class="absolute inset-0 flex flex-col items-center justify-center"><div id="fsT" dir="ltr" class="text-4xl font-black tracking-wider" style="color:#E5C37A"></div><div id="fsSub" class="text-[11px] font-bold opacity-75 mt-1"></div></div></div>
         <div id="fsSegs" class="flex gap-1.5"></div>
+        <div id="fsPartner" class="fs-card text-right"></div>
         <div id="fsStats" class="flex gap-2"></div>
         <div id="fsChk"></div><div id="fsMsg"></div>
         <div class="grid grid-cols-2 gap-3 pt-1">
@@ -5998,14 +6047,16 @@
       if (!FS || !document.getElementById('fsT')) return;
       const total = FS.hours * 3600, now = Date.now(), $ = id => document.getElementById(id);
       const left = FS.onBreak ? Math.max(0, (FS.breakEnd - now) / 1000) : total - FS.studySec;
-      $('fsT').textContent = fsFmt(left);
-      $('fsT').style.color = FS.onBreak ? '#FCD34D' : '#E5C37A';
+      $('fsT').textContent = fsFmt(left); $('fsT').style.color = FS.onBreak ? '#FCD34D' : '#E5C37A';
       $('fsSub').textContent = FS.onBreak ? 'باقي من الاستراحة' : 'باقي من الجلسة';
       const ring = $('fsRing'); ring.style.stroke = FS.onBreak ? '#FCD34D' : '#E5C37A';
       ring.style.strokeDashoffset = FS.onBreak ? FS_C * (1 - left / (FS.breakLen * 60)) : FS_C * (1 - Math.min(1, FS.studySec / total));
       $('fsPhase').innerHTML = FS.onBreak ? '<span class="px-4 py-1.5 rounded-full text-xs font-black" style="background:#FCD34D;color:#060F1D">☕ وقت الاستراحة</span>' : '<span class="px-4 py-1.5 rounded-full text-xs font-black" style="background:rgba(16,185,129,.2);border:1px solid #34D399;color:#A7F3D0">📖 وضع الدراسة</span>';
       let sg = ''; for (let i = 0; i < FS.hours; i++) sg += `<div class="fs-seg"><i style="width:${Math.max(0, Math.min(100, (FS.studySec - i * 3600) / 36))}%"></i></div>`;
       $('fsSegs').innerHTML = sg;
+      const pd = fsCur && fsCur.p && fsCur.p[FS.partnerUid]; let st = '⏳ لم يبدأ بعد', pct = 0;
+      if (pd) { pct = Math.min(100, (pd.studySec || 0) / (FS.hours * 36)); st = pd.status === 'done' ? '✅ كمّل الجلسة' : pd.status === 'quit' ? '🏁 أنهاها' : now - (pd.lastSeen || 0) > 600000 ? '⚠️ منقطع' : pd.status === 'break' ? '☕ استراحة' : '📖 يدرس'; }
+      $('fsPartner').innerHTML = `<div class="flex items-center justify-between text-xs font-black mb-2"><span>👥 ${esc(FS.partnerName || 'صديقك')}</span><span>${st}</span></div><div class="fs-seg" style="height:10px"><i style="width:${pct}%"></i></div><div class="text-[11px] font-bold opacity-75 mt-1" dir="ltr">${fsFmt(pd ? pd.studySec || 0 : 0)}</div>`;
       const ok = FS.checks.filter(c => c.res === 'ok').length, ms = FS.checks.length - ok;
       $('fsStats').innerHTML = `<div class="fs-stat"><b>${ok}</b><span>حضور ✅</span></div><div class="fs-stat"><b style="color:#FB7185">${ms}</b><span>فائت</span></div><div class="fs-stat"><b>${FS.photos}</b><span>مرفقات 📸</span></div><div class="fs-stat"><b>${FS.pts >= 0 ? '+' : ''}${FS.pts}</b><span>نقاط ⭐</span></div>`;
       const b = $('fsBrk'); b.textContent = FS.onBreak ? '⏩ ارجع للدراسة' : `☕ استراحة (${FS.breaks - FS.breaksUsed})`;
@@ -6052,9 +6103,9 @@
       clearInterval(fsTimer);
       FS.status = done ? 'done' : 'quit'; FS.check = null;
       if (done) { fsPts(FS_FULL); playAlertSound('session_end'); fsNotify('🎉 مرسى السادس', 'كملت جلستك +' + FS_FULL + ' نقطة'); }
-      fsPush({ endedAt: Date.now(), completed: !!done });
+      const pp = fsCur && fsCur.p && fsCur.p[FS.partnerUid];
+      fsPush({ endedAt: Date.now(), completed: !!done }, fsFinished(pp) ? { status: 'done' } : {});
       const f = FS; FS = null; try { localStorage.removeItem(FS_KEY); } catch (e) {}
-      if (fsUnsub) { fsUnsub(); fsUnsub = null; }
       const ok = f.checks.filter(c => c.res === 'ok').length;
       fsOv(`<div class="max-w-md mx-auto text-center space-y-4 pt-8">
         <div class="mx-auto w-24 h-24 rounded-full flex items-center justify-center text-5xl" style="background:linear-gradient(135deg,#E5C37A,#C69C4E);box-shadow:0 12px 30px -8px rgba(198,156,78,.8)">${done ? '🏆' : '🏁'}</div>
@@ -6062,7 +6113,7 @@
         <div class="fs-card space-y-3"><div class="flex gap-2"><div class="fs-stat"><b dir="ltr" style="font-size:15px">${fsFmt(f.studySec)}</b><span>دراسة</span></div><div class="fs-stat"><b>${ok}</b><span>حضور</span></div><div class="fs-stat"><b style="color:#FB7185">${f.checks.length - ok}</b><span>فائت</span></div><div class="fs-stat"><b>${f.photos}</b><span>مرفقات</span></div></div>
         <div class="text-3xl font-black text-goldBright">⭐ ${f.pts >= 0 ? '+' : ''}${f.pts} نقطة</div></div>
         <button onclick="fsClose()" class="fs-gold w-full h-14 text-base">تمام</button></div>`);
-    };
+    }
     window.fsPhoto = function (inp) {
       const f = inp.files && inp.files[0]; inp.value = '';
       if (!f || !FS) return;
@@ -6079,26 +6130,6 @@
       rd.readAsDataURL(f);
     };
 
-    /* ---------- رسائل الأدمن لجلسة الطالب ---------- */
-    function fsListen() {
-      if (fsUnsub || !FS) return;
-      fsUnsub = onSnapshot(doc(db, FS_COL, FS.id), s => {
-        const d = s.data(); if (!d || !FS) return;
-        if (d.adminMsg && d.adminMsg.ts > fsSeen.msg) {
-          fsSeen.msg = d.adminMsg.ts; playAlertSound('rest_end');
-          const m = document.getElementById('fsMsg'); if (m) m.innerHTML = '<div class="rounded-2xl p-3 bg-gold text-navyDeep text-sm font-black">💬 الأدمن: ' + esc(d.adminMsg.text) + '</div>';
-        }
-        if (d.forceCheckTs && d.forceCheckTs > fsSeen.force) { fsSeen.force = d.forceCheckTs; if (!FS.check) fsStartCheck('admin'); }
-      });
-    }
-    function fsResume() {
-      fsResumed = true;
-      try {
-        const r = JSON.parse(localStorage.getItem(FS_KEY) || 'null');
-        if (r && r.id && r.id.indexOf('fs_' + myUid.slice(0, 6)) === 0 && r.status !== 'done' && r.status !== 'quit') { FS = r; FS.last = Date.now(); fsListen(); fsShow(); fsRun(); }
-      } catch (e) {}
-    }
-
     /* ---------- الأدمن ---------- */
     function fsAdminStart() {
       if (fsAdminUnsub || !isAdminUser()) return;
@@ -6106,42 +6137,43 @@
       setInterval(renderAdminFocus, 15000);
     }
     window.fsAdminToggle = id => { fsOpenAdmin.has(id) ? fsOpenAdmin.delete(id) : fsOpenAdmin.add(id); const b = document.getElementById('adminFocusList'); if (b) b.dataset.sig = ''; renderAdminFocus(); };
-    window.fsAdminMsg = async function (id, preset) {
-      const i = document.getElementById('fsAm_' + id), t = (preset || (i && i.value) || '').trim(); if (!t) return;
-      try { await updateDoc(doc(db, FS_COL, id), { adminMsg: { text: t.slice(0, 140), ts: Date.now() } }); if (i) i.value = ''; showCheerMessage('وصلت الرسالة للطالب'); } catch (e) { alert('تعذر الإرسال: ' + (e.message || e)); }
+    window.fsAdminMsg = async function (sid, uid, preset) {
+      const i = document.getElementById('fsAm_' + sid + '_' + uid), t = (preset || (i && i.value) || '').trim(); if (!t) return;
+      try { await updateDoc(doc(db, FS_COL, sid), { adminMsg: { text: t.slice(0, 140), ts: Date.now(), to: uid } }); if (i) i.value = ''; showCheerMessage('وصلت الرسالة للطالب'); } catch (e) { alert('تعذر الإرسال: ' + (e.message || e)); }
     };
-    window.fsAdminCheck = async function (id) { try { await updateDoc(doc(db, FS_COL, id), { forceCheckTs: Date.now() }); showCheerMessage('🔔 انرسل تنبيه حضور فوري'); } catch (e) { alert('تعذر الإرسال: ' + (e.message || e)); } };
+    window.fsAdminCheck = async function (sid, uid) { try { await updateDoc(doc(db, FS_COL, sid), { ['forceCheck.' + uid]: Date.now() }); showCheerMessage('🔔 انرسل تنبيه حضور فوري'); } catch (e) { alert('تعذر الإرسال: ' + (e.message || e)); } };
     function renderAdminFocus() {
       const box = document.getElementById('adminFocusList'); if (!box || !isAdminUser()) return;
-      const now = Date.now(), live = s => (s.status === 'active' || s.status === 'break') && now - (s.lastSeen || 0) < 10 * 60 * 1000;
-      const list = fsAll.filter(live).concat(fsAll.filter(s => !live(s)).sort((a, b) => (b.lastSeen || 0) - (a.lastSeen || 0)).slice(0, 8));
-      const cnt = document.getElementById('adminFocusCount'); if (cnt) cnt.textContent = fsAll.filter(live).length + ' جارية';
-      const html = !list.length ? '<p class="text-xs font-bold opacity-70">ماكو جلسات تركيز هسه.</p>' : list.map(s => {
-        const id = esc(s.id), ok = (s.checks || []).filter(c => c.res === 'ok').length, ms = (s.checks || []).length - ok, ph = allProofs.filter(p => p.challengeId === s.id), lv = live(s);
-        const tag = s.status === 'done' ? '<span class="px-2 py-0.5 rounded-full bg-emerald-600 text-[10px] font-black">كملت كاملة ✅</span>' : s.status === 'quit' ? '<span class="px-2 py-0.5 rounded-full bg-rose-600 text-[10px] font-black">أنهاها بدري</span>' : lv ? '<span class="px-2 py-0.5 rounded-full bg-emerald-500 text-[10px] font-black">' + (s.status === 'break' ? '☕ استراحة' : '📖 تدرس') + '</span>' : '<span class="px-2 py-0.5 rounded-full bg-amber-500 text-navyDeep text-[10px] font-black">⚠️ منقطع</span>';
-        const open = fsOpenAdmin.has(s.id);
-        return '<div class="rounded-2xl p-3 bg-white/10 border border-gold/40 space-y-2 text-white"><div class="flex items-center justify-between gap-2 flex-wrap"><span class="text-sm font-black">' + esc(s.name) + ' · ' + s.hours + ' س</span>' + tag + '</div>' +
-          '<div class="h-2 rounded-full bg-white/15 overflow-hidden"><div class="h-full bg-goldBright" style="width:' + Math.min(100, Math.round((s.studySec || 0) / (s.hours * 36))) + '%"></div></div>' +
-          '<div class="text-[11px] font-bold">⏱ ' + fsFmt(s.studySec || 0) + ' · ✅ ' + ok + ' · ❌ ' + ms + ' · ☕ ' + (s.breaksUsed || 0) + '/' + (s.breaks || 0) + ' · ' + (ph.length ? '📸 ' + ph.length + ' مرفق' : '<span class="text-rose-300">🚫 بدون مرفق</span>') + ' · ⭐ ' + (s.pts || 0) + '</div>' +
-          (ph.length ? '<div class="flex gap-1.5 flex-wrap">' + ph.map(p => '<img src="' + p.img + '" onclick="viewProofFull(\'' + esc(p.id) + '\')" class="w-14 h-14 rounded-lg object-cover border border-gold/50 cursor-pointer" />').join('') + '</div>' : '') +
-          (lv ? '<button type="button" onclick="fsAdminToggle(\'' + id + '\')" class="w-full h-8 rounded-xl ' + (open ? 'bg-rose-600/20 text-rose-200 border border-rose-300/50' : 'bg-gold text-navyDeep') + ' text-xs font-black">' + (open ? 'اطلع من الجلسة' : '👁️ ادخل الجلسة') + '</button>' : '') +
-          (lv && open ? '<div class="flex flex-wrap gap-1.5">' + ['كمّل لا توكف 💪', 'شد حيلك 🔥', 'وين وصلت؟ 📖'].map(q => '<button type="button" onclick="fsAdminMsg(\'' + id + '\', \'' + q + '\')" class="px-2.5 py-1 rounded-xl bg-white/10 border border-gold/40 text-[11px] font-bold">' + q + '</button>').join('') + '</div>' +
-            '<div class="flex gap-2"><input id="fsAm_' + id + '" type="text" maxlength="140" placeholder="رسالة للطالب..." class="flex-1 min-w-0 h-9 px-3 rounded-xl text-xs font-bold text-navy bg-cream" /><button type="button" onclick="fsAdminMsg(\'' + id + '\')" class="h-9 px-3.5 rounded-xl bg-gold text-navyDeep font-black text-xs">إرسال</button></div>' +
-            '<button type="button" onclick="fsAdminCheck(\'' + id + '\')" class="w-full h-9 rounded-xl bg-navy text-goldBright border border-gold font-black text-xs">🔔 اطلب تأكيد حضور الآن</button>' : '') + '</div>';
+      const now = Date.now(), liveP = p => !!p && (p.status === 'active' || p.status === 'break') && now - (p.lastSeen || 0) < 600000;
+      const pls = d => [[d.fromUid, d.fromName], [d.toUid, d.toName]];
+      const live = d => d.status === 'active' && pls(d).some(([u]) => liveP(d.p && d.p[u]));
+      const duo = fsAll.filter(d => d.type === 'duo' && (d.status === 'active' || d.status === 'done'));
+      const list = duo.filter(live).concat(duo.filter(d => !live(d)).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0)).slice(0, 8));
+      const cnt = document.getElementById('adminFocusCount'); if (cnt) cnt.textContent = duo.filter(live).length + ' جارية';
+      const html = !list.length ? '<p class="text-xs font-bold opacity-70">ماكو جلسات تركيز هسه.</p>' : list.map(d => {
+        const sid = esc(d.id), lv = live(d), open = fsOpenAdmin.has(d.id);
+        const row = ([u, nm]) => {
+          const p = (d.p && d.p[u]) || null, ok = p ? (p.checks || []).filter(c => c.res === 'ok').length : 0, ms = p ? (p.checks || []).length - ok : 0, ph = allProofs.filter(x => x.challengeId === d.id && x.uid === u), pl = liveP(p);
+          const tag = !p ? 'لم يبدأ' : p.status === 'done' ? 'كمّل كاملة ✅' : p.status === 'quit' ? 'أنهاها بدري' : pl ? (p.status === 'break' ? '☕ استراحة' : '📖 تدرس') : '⚠️ منقطع';
+          const uid = esc(u);
+          return '<div class="rounded-xl p-2.5 bg-black/20 space-y-1.5"><div class="flex items-center justify-between gap-2"><span class="text-[13px] font-black">' + esc(nm) + '</span><span class="text-[10px] font-black px-2 py-0.5 rounded-full bg-gold/25 text-goldBright">' + tag + '</span></div>' +
+            '<div class="h-2 rounded-full bg-white/15 overflow-hidden"><div class="h-full bg-goldBright" style="width:' + Math.min(100, Math.round(((p && p.studySec) || 0) / (d.hours * 36))) + '%"></div></div>' +
+            '<div class="text-[11px] font-bold">⏱ ' + fsFmt((p && p.studySec) || 0) + ' · ✅ ' + ok + ' · ❌ ' + ms + ' · ☕ ' + ((p && p.breaksUsed) || 0) + '/' + d.breaks + ' · ' + (ph.length ? '📸 ' + ph.length + ' مرفق' : '<span class="text-rose-300">🚫 بدون مرفق</span>') + ' · ⭐ ' + ((p && p.pts) || 0) + '</div>' +
+            (ph.length ? '<div class="flex gap-1.5 flex-wrap">' + ph.map(x => '<img src="' + x.img + '" onclick="viewProofFull(\'' + esc(x.id) + '\')" class="w-14 h-14 rounded-lg object-cover border border-gold/50 cursor-pointer" />').join('') + '</div>' : '') +
+            (open && pl ? '<div class="flex flex-wrap gap-1.5">' + ['كمّل لا توكف 💪', 'شد حيلك 🔥', 'وين وصلت؟ 📖'].map(q => '<button type="button" onclick="fsAdminMsg(\'' + sid + '\',\'' + uid + '\',\'' + q + '\')" class="px-2.5 py-1 rounded-xl bg-white/10 border border-gold/40 text-[11px] font-bold">' + q + '</button>').join('') + '</div>' +
+              '<div class="flex gap-2"><input id="fsAm_' + sid + '_' + uid + '" type="text" maxlength="140" placeholder="رسالة لـ ' + esc(nm) + '..." class="flex-1 min-w-0 h-9 px-3 rounded-xl text-xs font-bold text-navy bg-cream" /><button type="button" onclick="fsAdminMsg(\'' + sid + '\',\'' + uid + '\')" class="h-9 px-3.5 rounded-xl bg-gold text-navyDeep font-black text-xs">إرسال</button></div>' +
+              '<button type="button" onclick="fsAdminCheck(\'' + sid + '\',\'' + uid + '\')" class="w-full h-9 rounded-xl bg-navy text-goldBright border border-gold font-black text-xs">🔔 اطلب تأكيد حضور الآن</button>' : '') + '</div>';
+        };
+        return '<div class="rounded-2xl p-3 bg-white/10 border border-gold/40 space-y-2 text-white"><div class="flex items-center justify-between gap-2 flex-wrap"><span class="text-sm font-black">' + esc(d.fromName) + ' ⚔️ ' + esc(d.toName) + ' · ' + d.hours + ' س</span><span class="px-2 py-0.5 rounded-full text-[10px] font-black ' + (lv ? 'bg-emerald-500' : d.status === 'done' ? 'bg-emerald-700' : 'bg-amber-500 text-navyDeep') + '">' + (lv ? 'جارية' : d.status === 'done' ? 'انتهت' : 'متوقفة') + '</span></div>' +
+          pls(d).map(row).join('') +
+          (lv ? '<button type="button" onclick="fsAdminToggle(\'' + sid + '\')" class="w-full h-8 rounded-xl ' + (open ? 'bg-rose-600/20 text-rose-200 border border-rose-300/50' : 'bg-gold text-navyDeep') + ' text-xs font-black">' + (open ? 'اطلع من الجلسة' : '👁️ ادخل الجلسة') + '</button>' : '') + '</div>';
       }).join('');
       if (box.dataset.sig === html) return;
       const keep = {}, fo = document.activeElement && document.activeElement.id; box.querySelectorAll('input[id]').forEach(i => keep[i.id] = i.value);
       box.innerHTML = html; box.dataset.sig = html;
       Object.keys(keep).forEach(k => { const i = document.getElementById(k); if (i) i.value = keep[k]; }); if (fo) { const f = document.getElementById(fo); if (f) f.focus(); }
     }
-
-    /* زر فتح الجلسة + ربط التحديث */
-    (function () {
-      const anchor = document.getElementById('newChallengeCard'); if (!anchor) return;
-      const c = document.createElement('div'); c.className = 'app-card p-5 space-y-3';
-      c.innerHTML = '<div><h3 class="text-lg font-black">🎯 جلسة تركيز موثّقة</h3><p class="text-[11px] font-bold opacity-70 mt-0.5">حدد ساعاتك واستراحاتك، وثّق بصورة للأدمن، واكسب حتى ' + (FS_FULL + 2 * 3) + '+ نقطة</p></div><button type="button" onclick="fsOpenSetup()" class="w-full h-12 rounded-2xl bg-gold text-navyDeep font-black text-base shadow active:scale-[0.98] transition">▶ ابدأ جلسة تركيز</button>';
-      anchor.parentNode.insertBefore(c, anchor);
-    })();
+    fsRenderCfg();
     function renderAdminCounts() {
       if (!isAdminUser()) return;
       const st = cache.filter(p => p.id && !ADMIN_UIDS.includes(p.id)), now = Date.now();
@@ -6151,7 +6183,7 @@
     }
     setInterval(renderAdminCounts, 30000);
     const _renderUIFs = renderUI;
-    renderUI = function () { _renderUIFs(); renderAdminCounts(); if (myUid && state.user && !isAdminUser() && !fsResumed) fsResume(); if (isAdminUser()) fsAdminStart(); };
+    renderUI = function () { _renderUIFs(); renderAdminCounts(); if (myUid && state.user && !isAdminUser()) fsStartMine(); if (isAdminUser()) fsAdminStart(); };
 
     const _renderUIBase = renderUI;
     renderUI = function () {
