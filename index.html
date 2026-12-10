@@ -1258,6 +1258,9 @@
           </form>
         </div>
 
+        <!-- ===== إدارة الأدمنية (صاحب المنصة فقط) ===== -->
+        <div class="interaction-popover-box space-y-2.5 hidden" id="ownerAdminsBox"></div>
+
         <!-- ===== إحصائيات المشتركين ===== -->
         <div class="interaction-popover-box space-y-2.5" id="adminCountsBox">
           <div class="flex items-center justify-between gap-2">
@@ -1616,7 +1619,11 @@
     const SESSION_KEEP_KEY = 'marsa_session_keepalive_v1';
     const USER_CACHE_KEY = 'marsa_user_cache_v1';
     const LAST_VISIT_KEY = 'marsa_last_visit_ts_v1';
-    const ADMIN_UIDS = ["6YfSco5cbJNYMlNtDVTnEGT2WC32"];
+    // صاحب المنصة: هو الوحيد اللي يرفع وينزّل الأدمنية، ومحد يكدر ينزّله
+    const OWNER_UID = "6YfSco5cbJNYMlNtDVTnEGT2WC32";
+    // قائمة الأدمنية: تبدي بصاحب المنصة، والباقين ينقرون من Firestore (platformConfig/admins)
+    const ADMIN_UIDS = [OWNER_UID];
+    function isOwnerUser() { return !!(state.user && state.user.uid === OWNER_UID); }
     let tempAvatarDataUrl = '';
     let suppressQuizResetOnPersist = false;
     let autoAdvanceTimerId = null;
@@ -4721,6 +4728,7 @@
     };
     onAuthStateChanged(auth, (u) => { if (u) window.enablePush(); });
 
+    let unsubAdminsList = null;
     let myUid = null, unsub = null, unsubAdmin = null, unsubBan = null, unsubLibrary = null, unsubAdminMsgs = null, cache = [], adminMsgsCache = [], hb = null, justLogged = false, pendingName = '';
 
     const ERR = {
@@ -4758,7 +4766,7 @@
     }
 
     window.adminKickMember = async function (targetUid, targetName) {
-      if (!isAdminUser() || !targetUid || ADMIN_UIDS.includes(targetUid)) return;
+      if (!isAdminUser() || !targetUid || targetUid === OWNER_UID || (ADMIN_UIDS.includes(targetUid) && !isOwnerUser())) return;
       if (!confirm(`هل أنت متأكد من طرد وإزالة "${targetName}" من المنصة؟`)) return;
       try {
         await setDoc(doc(db, 'bannedUsers', targetUid), {
@@ -4769,6 +4777,7 @@
         });
         await deleteDoc(doc(db, 'users', targetUid)).catch(() => {});
         await deleteDoc(doc(db, 'userData', targetUid)).catch(() => {});
+        if (ADMIN_UIDS.includes(targetUid)) await saveAdminList(ADMIN_UIDS.filter(x => x !== OWNER_UID && x !== targetUid)).catch(() => {});
         cache = cache.filter(p => p.id !== targetUid);
         applyPeers();
         alert(`تم طرد وإزالة "${targetName}" بنجاح.`);
@@ -5044,6 +5053,17 @@
       }
 
       myUid = u.uid;
+
+      // ===== تحميل قائمة الأدمنية قبل أي فحص =====
+      try { const as = await getDoc(doc(db, 'platformConfig', 'admins')); applyAdminList(as.exists() ? as.data().uids : []); } catch (e) {}
+      if (!unsubAdminsList) {
+        unsubAdminsList = onSnapshot(doc(db, 'platformConfig', 'admins'), s => {
+          applyAdminList(s.exists() ? s.data().uids : []);
+          if (state.user) state.user.role = isAdminUser() ? 'admin' : 'student';
+          if (!isAdminUser() && unsubAdmin) { unsubAdmin(); unsubAdmin = null; }
+          renderUI();
+        }, err => console.warn('admins listen', err));
+      }
 
       if (!ADMIN_UIDS.includes(u.uid) && !unsubBan) {
         unsubBan = onSnapshot(doc(db, 'bannedUsers', u.uid), snap => {
@@ -6322,7 +6342,48 @@
       Object.keys(keep).forEach(k => { const i = document.getElementById(k); if (i) i.value = keep[k]; }); if (fo) { const f = document.getElementById(fo); if (f) f.focus(); }
     }
     fsRenderCfg();
+    // ===== إدارة الأدمنية (لصاحب المنصة فقط) =====
+    function applyAdminList(list) {
+      const extra = (Array.isArray(list) ? list : []).filter((x, i, a) => typeof x === 'string' && x && x !== OWNER_UID && a.indexOf(x) === i);
+      ADMIN_UIDS.splice(0, ADMIN_UIDS.length, OWNER_UID, ...extra);
+    }
+    async function saveAdminList(list) {
+      await setDoc(doc(db, 'platformConfig', 'admins'), { uids: list.filter(x => x && x !== OWNER_UID), updatedAt: Date.now() });
+    }
+    window.ownerPromote = async function () {
+      if (!isOwnerUser()) return;
+      const sel = document.getElementById('ownerPromoteSelect'), uid = sel && sel.value;
+      if (!uid) { alert('اختار الطالب أول.'); return; }
+      const nm = sel.options[sel.selectedIndex].text;
+      if (!confirm('ترفع ' + nm + ' أدمن؟ راح تصير عنده كل صلاحيات لوحة الإدارة.')) return;
+      try { await saveAdminList(ADMIN_UIDS.filter(x => x !== OWNER_UID).concat(uid)); }
+      catch (e) { alert('ما صار الحفظ. تأكد من قواعد Firestore.'); }
+    };
+    window.ownerDemote = async function (uid, nm) {
+      if (!isOwnerUser() || !uid || uid === OWNER_UID) return;
+      if (!confirm('تنزّل ' + (nm || 'هذا الأدمن') + ' ويرجع طالب عادي؟')) return;
+      try { await saveAdminList(ADMIN_UIDS.filter(x => x !== OWNER_UID && x !== uid)); }
+      catch (e) { alert('ما صار الحفظ. تأكد من قواعد Firestore.'); }
+    };
+    function renderAdminsManager() {
+      const box = document.getElementById('ownerAdminsBox'); if (!box) return;
+      const own = isOwnerUser(); box.classList.toggle('hidden', !own); if (!own) return;
+      const nameOf = id => { const p = cache.find(x => x.id === id); return p && p.name ? p.name : id.slice(0, 8) + '…'; };
+      const admins = ADMIN_UIDS.filter(x => x !== OWNER_UID);
+      const cands = cache.filter(p => p.id && !ADMIN_UIDS.includes(p.id));
+      const html = '<h4 class="text-sm font-black text-goldBright">👑 إدارة الأدمنية <span class="text-[11px] opacity-70">(إلك بس)</span></h4>' +
+        (admins.length ? '<div class="space-y-2">' + admins.map(id => '<div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-cream text-navy border border-gold/45"><span class="font-black truncate">🛡️ ' + esc(nameOf(id)) + '</span><button type="button" onclick="ownerDemote(\'' + esc(id) + '\', \'' + esc(nameOf(id)) + '\')" class="h-8 px-3 rounded-lg bg-rose-600 text-white font-black text-[11px] shrink-0">⬇️ تنزيل</button><button type="button" onclick="adminKickMember(\'' + esc(id) + '\', \'' + esc(nameOf(id)) + '\')" class="h-8 px-3 rounded-lg bg-black text-white font-black text-[11px] shrink-0">🚫 طرد</button></div>').join('') + '</div>'
+          : '<p class="text-xs font-bold opacity-70">ماكو أدمنية غيرك هسه.</p>') +
+        '<div class="flex gap-2"><select id="ownerPromoteSelect" class="flex-1 min-w-0 h-10 px-3 rounded-xl bg-navyLight text-white border border-gold/60 text-xs font-black"><option value="">اختار طالب ترفعه أدمن...</option>' +
+        cands.map(p => '<option value="' + esc(p.id) + '">' + esc(p.name || 'طالب') + '</option>').join('') +
+        '</select><button type="button" onclick="ownerPromote()" class="h-10 px-4 rounded-xl bg-gold text-navyDeep font-black text-xs shrink-0">⬆️ رفع أدمن</button></div>';
+      if (box.dataset.sig === html) return;
+      const sel = document.getElementById('ownerPromoteSelect'), keep = sel ? sel.value : '';
+      box.innerHTML = html; box.dataset.sig = html;
+      const ns = document.getElementById('ownerPromoteSelect'); if (ns && keep) ns.value = keep;
+    }
     function renderAdminCounts() {
+      renderAdminsManager();
       if (!isAdminUser()) return;
       const st = cache.filter(p => p.id && !ADMIN_UIDS.includes(p.id)), now = Date.now();
       const within = ms => st.filter(p => now - (p.lastSeen || 0) <= ms).length;
