@@ -1113,39 +1113,45 @@
         <div id="weeklyBoardList" class="space-y-2"></div>
       </div>
 
-      <!-- ===== خانة التحدي الجديدة ===== -->
-      <div class="app-card p-5 space-y-4" id="newChallengeCard">
-        <div class="flex items-start justify-between gap-2">
+      <!-- ===== خانة جلسة التركيز ===== -->
+      <div class="app-card p-5 space-y-5" id="newChallengeCard">
+        <div class="flex items-start justify-between gap-3">
           <div>
             <h3 class="text-lg font-black">🎯 جلسة تركيز</h3>
-            <p class="text-[11px] font-bold opacity-70 mt-0.5">ادرس ويا صديقك بنفس الوقت وثّقوا بصورة للأدمن واكسبوا نقاط</p>
+            <p class="text-[11px] font-bold opacity-70 mt-1 leading-5">ادرس ويا صديقك بنفس الوقت ووثّقوا بصورة للأدمن</p>
           </div>
           <span class="text-[10px] font-extrabold px-2.5 py-1 rounded-full bg-cream text-navy border border-gold/50 shrink-0">بين شخصين</span>
         </div>
-        <form onsubmit="fsInvite(event)" class="space-y-4">
+        <form onsubmit="fsInvite(event)" class="space-y-5">
           <input type="hidden" id="challengeTarget" value="" />
-          <div class="rounded-2xl p-3 bg-navy/70 border-2 border-gold/60 flex items-center gap-3">
+          <div class="rounded-2xl px-3.5 py-3 bg-navy/70 border border-gold/50 flex items-center gap-3">
             <div class="flex-1 min-w-0">
-              <div class="text-[11px] font-bold opacity-75">🪪 آيدي الطالب مالتك · شاركه ويا صديقك</div>
-              <div id="myStudentId" dir="ltr" class="text-base sm:text-lg font-black tracking-wider text-goldBright truncate">—</div>
+              <div class="text-[10px] font-bold opacity-70">🪪 آيدي الطالب مالتك</div>
+              <div id="myStudentId" dir="ltr" class="text-base font-black tracking-wider text-goldBright truncate">—</div>
             </div>
-            <button type="button" id="copyIdBtn" onclick="copyMyStudentId()" class="h-9 px-3.5 rounded-xl bg-gold text-navyDeep text-xs font-black shrink-0">نسخ</button>
+            <button type="button" id="copyIdBtn" onclick="copyMyStudentId()" class="h-9 px-4 rounded-xl bg-gold text-navyDeep text-xs font-black shrink-0">نسخ</button>
           </div>
-          <div class="space-y-2">
+
+          <section class="space-y-2.5">
             <div class="flex items-center justify-between gap-2">
-              <span class="flex items-center gap-2 text-sm font-black"><span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-gold text-navyDeep text-xs font-black">1</span> اختر شريك الجلسة</span>
+              <span class="flex items-center gap-2 text-sm font-black"><span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-gold text-navyDeep text-xs font-black">1</span> شريك الجلسة</span>
               <span id="challengePickerLabel" class="text-[11px] font-black px-2.5 py-0.5 rounded-full bg-navy text-goldBright border border-gold">لم تختر أحداً</span>
             </div>
             <div class="flex gap-2">
-              <input id="challengeIdInput" type="text" dir="ltr" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="24" placeholder="MRS-26-XXXX-XXXX-X" class="flex-1 min-w-0 h-10 px-3 rounded-xl bg-cream text-navy border border-gold/60 text-sm font-black tracking-wider" />
-              <button type="button" onclick="findFriendById()" class="h-10 px-4 rounded-xl bg-navy text-goldBright border border-gold text-xs font-black shrink-0">🔎 ابحث بالآيدي</button>
+              <input id="challengeIdInput" type="text" dir="ltr" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="24" placeholder="MRS-26-XXXX-XXXX-X" class="flex-1 min-w-0 h-11 px-3 rounded-xl bg-cream text-navy border border-gold/60 text-sm font-black tracking-wider" />
+              <button type="button" onclick="findFriendById()" class="h-11 px-4 rounded-xl bg-navy text-goldBright border border-gold text-xs font-black shrink-0">🔎 بحث</button>
             </div>
             <p id="challengeIdMsg" class="text-[11px] font-bold opacity-80 min-h-[1rem]"></p>
-            <div id="challengePickerPanel" class="grid grid-cols-2 gap-2 max-h-72 overflow-y-auto p-0.5"></div>
-          </div>
-          <div id="fsCfgBox" class="space-y-4"></div>
-          <button type="submit" class="w-full h-12 rounded-2xl bg-gold text-navyDeep font-black text-base shadow active:scale-[0.98] transition">🎯 أرسل دعوة الجلسة</button>
-          <p class="text-[11px] font-bold opacity-70 text-center">🤝 توصل الدعوة للصديق، وما تبدأ الجلسة إلا إذا وافق عليها.</p>
+            <div id="challengePickerPanel" class="grid grid-cols-2 gap-2 max-h-64 overflow-y-auto p-0.5"></div>
+          </section>
+
+          <section class="space-y-2.5">
+            <span class="flex items-center gap-2 text-sm font-black"><span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-gold text-navyDeep text-xs font-black">2</span> إعدادات الجلسة</span>
+            <div id="fsCfgBox"></div>
+          </section>
+
+          <button type="submit" class="w-full h-12 rounded-2xl bg-gold text-navyDeep font-black text-base shadow active:scale-[0.98] transition">📨 أرسل دعوة الجلسة</button>
+          <p class="text-[11px] font-bold opacity-70 text-center">🤝 تتوصله الدعوة بإشعار وصوت، وما تبدأ الجلسة إلا إذا وافق.</p>
         </form>
         <div id="fsMine" class="space-y-2"></div>
         <div id="challengeList" class="hidden"></div>
@@ -5898,9 +5904,9 @@
     })();
 
     /* ===== جلسة تركيز بين شخصين (بدل ساحة التحدي) ===== */
-    const FS_COL = 'focusSessions', FS_KEY = 'fsLocal2', FS_CHECK_MS = 5 * 60 * 1000, FS_FULL = 12, FS_PHOTO = 2, FS_MISS = 1;
-    let FS = null, fsTimer = null, fsBeat = 0, fsMineUnsub = null, fsDocs = [], fsCur = null, fsAdminUnsub = null, fsAll = [], fsSeen = { msg: 0, force: 0 };
-    const fsCfg = { h: 2, b: 2, l: 10 }, fsOpenAdmin = new Set(), fsDismissed = new Set();
+    const FS_COL = 'focusSessions', FS_KEY = 'fsLocal2', FS_CHECK_MS = 5 * 60 * 1000, FS_FULL = 12, FS_PHOTO = 2, FS_MISS = 1, FS_NOPHOTO = 2;
+    let fsServerSeen = false, FS = null, fsTimer = null, fsBeat = 0, fsMineUnsub = null, fsDocs = [], fsCur = null, fsAdminUnsub = null, fsAll = [], fsSeen = { msg: 0, force: 0 };
+    const fsSentSt = {}, fsCfg = { h: 2, b: 2, l: 10 }, fsOpenAdmin = new Set(), fsDismissed = new Set();
     const fsFmt = s => { s = Math.max(0, Math.floor(s)); return String(Math.floor(s / 3600)).padStart(2, '0') + ':' + String(Math.floor(s % 3600 / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); };
     const fsSave = () => { try { localStorage.setItem(FS_KEY, JSON.stringify(FS)); } catch (e) {} };
     const fsFinished = p => !!p && (p.status === 'done' || p.status === 'quit');
@@ -5925,27 +5931,84 @@
       @keyframes fsPulse{0%,100%{box-shadow:0 0 0 0 rgba(244,63,94,.65)}50%{box-shadow:0 0 0 12px rgba(244,63,94,0)}}
       #fsOv .fs-alert{background:linear-gradient(135deg,#BE123C,#E11D48);border:2px solid #fff;border-radius:22px;padding:16px;animation:fsPulse 1.6s infinite}
     `; document.head.appendChild(st); }
+    if (!document.getElementById('fsCss2')) { const st2 = document.createElement('style'); st2.id = 'fsCss2'; st2.textContent = `
+      .fs-tile{display:flex;flex-direction:column;gap:3px;text-align:right;padding:12px 14px;border-radius:18px;border:1px solid rgba(198,156,78,.65);transition:transform .12s}
+      .fs-tile:active{transform:scale(.97)}
+      .fs-tile .k{font-size:11px;font-weight:800;opacity:.7}
+      .fs-tile .v{font-size:20px;font-weight:900;line-height:1.2}
+      .fs-tile .v small{font-size:11px;font-weight:800;opacity:.7}
+      .fs-tile .c{font-size:10px;font-weight:900;color:#9B752E}
+      .fs-rules{border-radius:16px;border:1px dashed rgba(198,156,78,.45);padding:4px 12px}
+      .fs-rules div{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11px;font-weight:800;padding:7px 0}
+      .fs-rules div+div{border-top:1px solid rgba(255,255,255,.08)}
+      .fs-rules b{font-size:11px;font-weight:900;padding:2px 9px;border-radius:99px}
+      .fs-rules .up{background:rgba(52,211,153,.16);color:#6EE7B7}
+      .fs-rules .dn{background:rgba(251,113,133,.16);color:#FDA4AF}
+      .fs-row{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:18px;background:#FBF6EA;color:#0B1A30;border:1px solid rgba(198,156,78,.55)}
+      .fs-row .i{width:36px;height:36px;border-radius:12px;background:#0B1A30;display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0}
+      .fs-row .t{font-size:12px;font-weight:900}
+      .fs-row .s{font-size:10.5px;font-weight:700;opacity:.65;margin-top:1px}
+      .fs-b{height:32px;padding:0 12px;border-radius:12px;font-size:11px;font-weight:900;border:1px solid rgba(198,156,78,.8);background:#0B1A30;color:#E5C37A;white-space:nowrap}
+      .fs-b.d{background:rgba(225,29,72,.08);color:#9F1239;border-color:rgba(225,29,72,.35)}
+      .fs-b.sq{width:32px;padding:0}
+      .fs-banner{position:fixed;top:10px;left:50%;transform:translateX(-50%);width:calc(100% - 24px);max-width:440px;z-index:8000;display:flex;align-items:center;gap:10px;padding:11px 14px;border-radius:18px;background:linear-gradient(135deg,#0E2038,#14294A);border:1.5px solid #C69C4E;color:#fff;font-size:12px;font-weight:700;box-shadow:0 14px 30px -10px rgba(0,0,0,.6)}
+      .fs-banner .go{background:#E5C37A;color:#060F1D;font-weight:900;border-radius:10px;padding:5px 12px;font-size:11px}
+      #fsSheet{position:fixed;inset:0;z-index:9500;display:flex;align-items:flex-end;justify-content:center;background:rgba(3,8,16,.62);backdrop-filter:blur(3px)}
+      @keyframes fsUp{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+      #fsSheet .p{width:100%;max-width:460px;max-height:86vh;overflow-y:auto;background:#0E2038;color:#fff;border:1px solid rgba(198,156,78,.55);border-bottom:0;border-radius:28px 28px 0 0;padding:10px 18px 24px;animation:fsUp .22s ease-out}
+      #fsSheet .h{width:44px;height:5px;border-radius:9px;background:rgba(255,255,255,.25);margin:0 auto 14px}
+      #fsSheet .tt{font-size:16px;font-weight:900;color:#E5C37A;margin-bottom:12px}
+      #fsSheet .ss{font-size:11px;font-weight:800;opacity:.7;margin:14px 0 8px}
+      #fsSheet .g4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+      #fsSheet .g3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+      #fsSheet .o{height:50px;border-radius:15px;background:rgba(255,255,255,.07);border:1px solid rgba(198,156,78,.3);color:#fff;font-weight:900;font-size:17px}
+      #fsSheet .o small{font-size:10px;opacity:.7;font-weight:800}
+      #fsSheet .o.on{background:linear-gradient(135deg,#E5C37A,#C69C4E);color:#060F1D;border-color:transparent}
+      #fsSheet .ok{width:100%;height:50px;margin-top:18px;border-radius:16px;background:linear-gradient(135deg,#E5C37A,#C69C4E);color:#060F1D;font-weight:900;font-size:14px}
+    `; document.head.appendChild(st2); }
+    function fsBanner() {
+      let b = document.getElementById('fsBanner'); const now = Date.now();
+      const inv = (FS || document.getElementById('fsOv') || !myUid) ? null : fsDocs.find(x => x.status === 'pending' && x.toUid === myUid && now - x.createdAt < 24 * 3600000);
+      if (!inv) { if (b) b.remove(); return; }
+      if (!b) { b = document.createElement('button'); b.id = 'fsBanner'; b.type = 'button'; b.className = 'fs-banner'; b.dir = 'rtl'; document.body.appendChild(b); }
+      b.onclick = () => { fsDismissed.delete(inv.id); fsInviteModal(inv); };
+      b.innerHTML = '<span style="font-size:20px">🎯</span><span class="flex-1" style="text-align:right"><b style="color:#E5C37A">' + esc(inv.fromName) + '</b> يدعوك لجلسة تركيز · ' + inv.hours + ' س</span><span class="go">رد</span>';
+    }
     function fsOv(html) {
       let ov = document.getElementById('fsOv');
       if (!ov) { ov = document.createElement('div'); ov.id = 'fsOv'; ov.dir = 'rtl'; ov.style.cssText = 'position:fixed;inset:0;z-index:9000;overflow-y:auto;color:#fff;padding:16px 16px 36px;font-family:inherit'; document.body.appendChild(ov); }
       ov.innerHTML = html; return ov;
     }
-    window.fsClose = () => { const o = document.getElementById('fsOv'); if (o) o.remove(); };
+    window.fsClose = () => { const o = document.getElementById('fsOv'); if (o) o.remove(); fsBanner(); };
 
     /* ---------- الإعداد داخل بطاقة ساحة التحدي (اختيار الصديق بالآيدي موجود فوق) ---------- */
-    window.fsSet = (k, v) => { fsCfg[k] = v; fsRenderCfg(); };
-    window.fsStep = d => { fsCfg.h = Math.max(1, Math.min(12, fsCfg.h + d)); fsRenderCfg(); };
+    window.fsSheetClose = () => { const e = document.getElementById('fsSheet'); if (e) e.remove(); fsSheetKind = null; };
+    let fsSheetKind = null;
+    window.fsSheet = k => {
+      fsSheetKind = k; let e = document.getElementById('fsSheet');
+      if (!e) { e = document.createElement('div'); e.id = 'fsSheet'; e.dir = 'rtl'; e.onclick = ev => { if (ev.target === e) fsSheetClose(); }; document.body.appendChild(e); }
+      fsSheetDraw();
+    };
+    window.fsPick = (k, v) => { fsCfg[k] = v; if (k === 'b' && v > 0 && !fsCfg.l) fsCfg.l = 10; fsRenderCfg(); if (fsSheetKind === 'h') fsSheetClose(); else fsSheetDraw(); };
+    function fsSheetDraw() {
+      const e = document.getElementById('fsSheet'); if (!e) return;
+      const o = (k, v, t) => `<button type="button" onclick="fsPick('${k}',${v})" class="o ${fsCfg[k] === v ? 'on' : ''}">${t}</button>`;
+      let body;
+      if (fsSheetKind === 'h') body = `<div class="tt">📖 كم ساعة دراسة؟</div><div class="g4">${Array.from({ length: 12 }, (_, i) => i + 1).map(v => o('h', v, v + '<small> س</small>')).join('')}</div>`;
+      else body = `<div class="tt">☕ الاستراحات</div><div class="ss" style="margin-top:0">عدد الاستراحات</div><div class="g4">${Array.from({ length: 11 }, (_, i) => i).map(v => o('b', v, v === 0 ? '<small>بدون</small>' : v)).join('')}</div>`
+        + (fsCfg.b ? `<div class="ss">مدة كل استراحة</div><div class="g3">${[5, 10, 15, 20, 30, 45].map(v => o('l', v, v + '<small> د</small>')).join('')}</div>` : '');
+      e.innerHTML = `<div class="p"><div class="h"></div>${body}<button type="button" onclick="fsSheetClose()" class="ok">تم</button></div>`;
+    }
     function fsRenderCfg() {
-      const b = document.getElementById('fsCfgBox'); if (!b) return;
-      const chip = (k, v, t) => `<button type="button" onclick="fsSet('${k}',${v})" class="h-9 px-4 rounded-full border border-gold/60 text-sm font-black active:scale-95 transition ${fsCfg[k] === v ? 'bg-navy text-goldBright' : 'bg-cream text-navy'}">${t}</button>`;
-      const step = (n, t) => `<span class="flex items-center gap-2 text-sm font-black"><span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-gold text-navyDeep text-xs font-black">${n}</span> ${t}</span>`;
-      const btn = 'w-12 h-12 rounded-2xl bg-cream text-navy border border-gold/60 text-2xl font-black active:scale-95 transition';
-      b.innerHTML = `<div class="space-y-2">${step(2, 'كم ساعة دراسة؟')}
-        <div class="flex items-center gap-2"><button type="button" onclick="fsStep(1)" class="${btn}">+</button><div class="flex-1 h-12 rounded-2xl bg-cream text-navy border border-gold/60 text-2xl font-black flex items-center justify-center">${fsCfg.h}</div><button type="button" onclick="fsStep(-1)" class="${btn}">−</button></div>
-        <div class="flex flex-wrap gap-2 justify-center">${[1, 2, 3, 5, 8].map(v => chip('h', v, v + ' س')).join('')}</div></div>
-        <div class="space-y-2">${step(3, 'كم استراحة تريد؟')}<div class="flex flex-wrap gap-2 justify-center">${[0, 1, 2, 3, 4].map(v => chip('b', v, v === 0 ? 'بدون' : v)).join('')}</div>
-        ${fsCfg.b ? `<div class="flex flex-wrap gap-2 justify-center items-center"><span class="text-[11px] font-extrabold opacity-75">مدة كل استراحة:</span>${[5, 10, 15, 20].map(v => chip('l', v, v + ' د')).join('')}</div>` : ''}</div>
-        <p class="text-[11px] font-bold opacity-75 text-center leading-6">🏆 إكمال الجلسة <b>+${FS_FULL}</b> · 📸 كل مرفق صورة للأدمن <b>+${FS_PHOTO}</b> · 🔔 تنبيه حضور كل ساعة (إذا ما رديت خلال 5 دقايق <b>−${FS_MISS}</b>)</p>`;
+      const bx = document.getElementById('fsCfgBox'); if (!bx) return;
+      const tile = (k, ic, lbl, val) => `<button type="button" onclick="fsSheet('${k}')" class="fs-tile bg-cream text-navy"><span class="k">${ic} ${lbl}</span><span class="v">${val}</span><span class="c">اضغط للتغيير ⌄</span></button>`;
+      bx.innerHTML = `<div class="grid grid-cols-2 gap-2.5">${tile('h', '📖', 'ساعات الدراسة', fsCfg.h + ' <small>ساعة</small>')}${tile('b', '☕', 'الاستراحات', fsCfg.b ? fsCfg.b + ' <small>× ' + fsCfg.l + ' د</small>' : '<small>بدون</small>')}</div>
+        <div class="fs-rules mt-2.5">
+          <div><span>🏆 إكمال الجلسة</span><b class="up">+${FS_FULL}</b></div>
+          <div><span>📸 كل مرفق صورة للأدمن</span><b class="up">+${FS_PHOTO}</b></div>
+          <div><span>🚫 إنهاء الجلسة بدون أي مرفق</span><b class="dn">−${FS_NOPHOTO}</b></div>
+          <div><span>🔔 ما ردّيت على رسالة الحضور</span><b class="dn">−${FS_MISS}</b></div>
+        </div>`;
     }
 
     /* ---------- الدعوة والقبول ---------- */
@@ -5957,7 +6020,7 @@
       if (!t) { alert('اختر صديق متفاعل للجلسة أولاً.'); return; }
       try {
         await addDoc(collection(db, FS_COL), { type: 'duo', players: [myUid, tid], fromUid: myUid, fromName: state.user.name, toUid: tid, toName: t.name, hours: fsCfg.h, breaks: fsCfg.b, breakLen: fsCfg.l, status: 'pending', createdAt: Date.now(), p: {} });
-        showCheerMessage('🎯 انرسلت الدعوة لـ ' + t.name + '، تبدأ الجلسة إذا وافق');
+        showCheerMessage('📨 تم إرسال الدعوة إلى ' + t.name + '، تبدأ الجلسة إذا وافق');
         try { if ('Notification' in window && Notification.permission === 'default') Notification.requestPermission(); } catch (e2) {}
       } catch (err) { alert('تعذر إرسال الدعوة: ' + (err.message || err)); }
     };
@@ -5965,6 +6028,15 @@
     window.fsDecline = async id => { fsDismissed.add(id); fsClose(); try { await updateDoc(doc(db, FS_COL, id), { status: 'declined' }); } catch (e) {} };
     window.fsCancelInvite = async id => { try { await updateDoc(doc(db, FS_COL, id), { status: 'cancelled' }); } catch (e) {} };
     window.fsLater = id => { fsDismissed.add(id); fsClose(); };
+    async function fsRemove(id) {
+      try { await deleteDoc(doc(db, FS_COL, id)); return true; }
+      catch (e) { try { await updateDoc(doc(db, FS_COL, id), { status: 'deleted', deletedBy: myUid, deletedAt: Date.now() }); return true; } catch (e2) { alert('تعذر حذف الجلسة: ' + (e2.message || e2)); return false; } }
+    }
+    window.fsDeleteMine = async function (id) {
+      if (!confirm('تحذف هذه الجلسة؟ تنحذف عند الطرفين.')) return;
+      if (FS && FS.id === id) { clearInterval(fsTimer); FS = null; try { localStorage.removeItem(FS_KEY); } catch (e) {} fsClose(); }
+      if (await fsRemove(id)) { fsDocs = fsDocs.filter(x => x.id !== id); renderFsMine(); showCheerMessage('🗑 انحذفت الجلسة'); }
+    };
     window.fsEnter = id => { const d = fsDocs.find(x => x.id === id); if (d && !FS) fsStartFromDoc(d); else if (FS) fsShow(); };
 
     function fsInviteModal(d) {
@@ -5972,7 +6044,7 @@
         <div class="fs-card text-sm font-bold leading-7"><b class="text-goldBright">${esc(d.fromName)}</b> يدعوك تدرسون سوا<br>📖 ${d.hours} ساعة · ☕ ${d.breaks} استراحة${d.breaks ? ' × ' + d.breakLen + ' د' : ''}<br><span class="text-[11px] opacity-75">كل واحد منكم يوثّق بصورة للأدمن ويحصل نقاطه</span></div>
         <button onclick="fsAccept('${esc(d.id)}')" class="fs-gold w-full h-14 text-base">✅ قبول وابدأ</button>
         <div class="grid grid-cols-2 gap-3"><button onclick="fsDecline('${esc(d.id)}')" class="fs-ghost h-12 text-sm">رفض</button><button onclick="fsLater('${esc(d.id)}')" class="fs-ghost h-12 text-sm">لاحقاً</button></div></div>`);
-      playAlertSound('rest_end'); fsNotify('🎯 مرسى السادس', d.fromName + ' يدعوك لجلسة تركيز');
+      playAlertSound('rest_end'); try { navigator.vibrate && navigator.vibrate([200, 100, 200]); } catch (e) {} fsNotify('🎯 مرسى السادس', d.fromName + ' يدعوك لجلسة تركيز');
     }
 
     /* ---------- تشغيل جلستي المحلية ---------- */
@@ -5988,14 +6060,15 @@
     function fsStartMine() {
       if (fsMineUnsub || !myUid) return;
       fsMineUnsub = onSnapshot(query(collection(db, FS_COL), where('players', 'array-contains', myUid)), s => {
-        fsDocs = s.docs.map(d => ({ id: d.id, ...d.data() })); fsReact(); renderFsMine();
+        if (!s.metadata.fromCache) fsServerSeen = true; fsDocs = s.docs.map(d => ({ id: d.id, ...d.data() })); fsReact(); renderFsMine();
       }, e => console.warn('focus mine', e));
     }
     function fsReact() {
       const now = Date.now();
+      fsDocs.forEach(d => { if (d.fromUid === myUid) { const pv = fsSentSt[d.id]; if (pv === 'pending' && d.status === 'declined') showCheerMessage('❌ ' + d.toName + ' رفض دعوة الجلسة'); fsSentSt[d.id] = d.status; } });
       if (FS) {
         const cur = fsDocs.find(x => x.id === FS.id); if (cur) fsCur = cur;
-        if (cur && cur.status === 'cancelled') { clearInterval(fsTimer); FS = null; try { localStorage.removeItem(FS_KEY); } catch (e) {} fsClose(); alert('انلغت الجلسة.'); return; }
+        if ((!cur && fsServerSeen) || (cur && (cur.status === 'cancelled' || cur.status === 'deleted'))) { clearInterval(fsTimer); FS = null; try { localStorage.removeItem(FS_KEY); } catch (e) {} fsClose(); alert(cur && cur.status === 'cancelled' ? 'انلغت الجلسة.' : 'انحذفت الجلسة.'); return; }
         if (cur) {
           if (cur.adminMsg && cur.adminMsg.ts > fsSeen.msg && (cur.adminMsg.to === myUid || cur.adminMsg.to === 'all')) {
             fsSeen.msg = cur.adminMsg.ts; playAlertSound('rest_end');
@@ -6013,17 +6086,24 @@
       if (inv) fsInviteModal(inv);
     }
     function renderFsMine() {
+      fsBanner();
       const box = document.getElementById('fsMine'); if (!box) return;
       const now = Date.now(), rows = [];
-      fsDocs.forEach(d => {
+      const row = (ic, t, sub, acts) => `<div class="fs-row"><span class="i">${ic}</span><div class="flex-1 min-w-0"><div class="t truncate">${t}</div><div class="s">${sub}</div></div><div class="flex gap-1.5 shrink-0">${acts}</div></div>`;
+      const del = id => `<button type="button" onclick="fsDeleteMine('${esc(id)}')" class="fs-b d sq" title="حذف">🗑</button>`;
+      const cfg = d => d.hours + ' س · ☕ ' + (d.breaks ? d.breaks + ' × ' + d.breakLen + ' د' : 'بدون');
+      fsDocs.slice().sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0)).forEach(d => {
+        const me = d.fromUid === myUid, other = esc(me ? d.toName : d.fromName), mp = d.p && d.p[myUid];
         if (d.status === 'pending' && now - d.createdAt < 24 * 3600000) {
-          if (d.fromUid === myUid) rows.push(`<div class="rounded-2xl p-3 bg-cream text-navy border border-gold/50 flex items-center justify-between gap-2"><span class="text-xs font-black">⏳ بانتظار موافقة ${esc(d.toName)} · ${d.hours} س</span><button type="button" onclick="fsCancelInvite('${esc(d.id)}')" class="h-8 px-3 rounded-xl bg-rose-600/10 text-rose-800 border border-rose-300 text-[11px] font-black">إلغاء</button></div>`);
-          else rows.push(`<div class="rounded-2xl p-3 bg-cream text-navy border-2 border-gold flex items-center justify-between gap-2"><span class="text-xs font-black">🎯 ${esc(d.fromName)} يدعوك · ${d.hours} س</span><span class="flex gap-1.5"><button type="button" onclick="fsAccept('${esc(d.id)}')" class="h-8 px-3 rounded-xl bg-navy text-goldBright border border-gold text-[11px] font-black">قبول</button><button type="button" onclick="fsDecline('${esc(d.id)}')" class="h-8 px-3 rounded-xl bg-rose-600/10 text-rose-800 border border-rose-300 text-[11px] font-black">رفض</button></span></div>`);
-        } else if (d.status === 'active' && d.acceptedAt && now - d.acceptedAt < 16 * 3600000 && !fsFinished(d.p && d.p[myUid])) {
-          rows.push(`<button type="button" onclick="fsEnter('${esc(d.id)}')" class="w-full h-11 rounded-2xl bg-navy text-goldBright border border-gold font-black text-sm">▶ ادخل جلستك ويا ${esc(d.fromUid === myUid ? d.toName : d.fromName)}</button>`);
+          if (me) rows.push(row('📨', 'تم إرسال الدعوة إلى ' + other, '⏳ بانتظار الموافقة · ' + cfg(d), del(d.id)));
+          else rows.push(row('🎯', other + ' يدعوك', cfg(d), `<button type="button" onclick="fsAccept('${esc(d.id)}')" class="fs-b">قبول</button><button type="button" onclick="fsDecline('${esc(d.id)}')" class="fs-b d">رفض</button>`));
+        } else if (d.status === 'active' && d.acceptedAt && now - d.acceptedAt < 16 * 3600000 && !fsFinished(mp)) {
+          rows.push(row('▶️', 'جلستك ويا ' + other, '🟢 جارية · ' + cfg(d), `<button type="button" onclick="fsEnter('${esc(d.id)}')" class="fs-b">ادخل</button>` + del(d.id)));
+        } else if ((d.status === 'active' || d.status === 'done') && fsFinished(mp) && now - (mp.endedAt || d.createdAt || 0) < 24 * 3600000) {
+          rows.push(row('✅', 'جلسة منتهية ويا ' + other, '⭐ ' + (mp.pts || 0) + ' نقطة · 📸 ' + (mp.photos || 0), del(d.id)));
         }
       });
-      box.innerHTML = rows.join('');
+      box.innerHTML = rows.length ? '<div class="text-xs font-black opacity-80 pt-1">📋 جلساتي</div>' + rows.slice(0, 6).join('') : '';
     }
 
     /* ---------- دردشة الجلسة (عبر رسائل الإدارة) ---------- */
@@ -6041,15 +6121,19 @@
     }
     function fsOnInbox() {
       if (!FS) return;
-      const now = Date.now(); FS.seen = FS.seen || []; let fresh = false, chk = false;
+      const now = Date.now(); FS.seen = FS.seen || []; let fresh = false, chk = null;
       fsThread().forEach(m => {
         if (m.toUid !== myUid || FS.seen.includes(m.id)) return;
         FS.seen.push(m.id);
-        if (now - (m.createdAt || 0) < 180000) { if (m.fsCheck) chk = true; else fresh = true; }
+        if (m.fsCheck) { if (now - (m.createdAt || 0) < 30 * 60000) chk = m; } else if (now - (m.createdAt || 0) < 180000) fresh = true;
       });
       if (FS.seen.length > 100) FS.seen = FS.seen.slice(-100);
       fsSave(); fsRenderThread();
-      if (chk && !FS.check) fsStartCheck('admin');
+      if (chk && !FS.check) {
+        const dl = (chk.createdAt || now) + FS_CHECK_MS;
+        if (dl <= now) { FS.checks.push({ k: 'admin', res: 'missed', ts: now }); fsPts(-FS_MISS); fsSave(); fsPush(); fsDraw(); showCheerMessage('⚠️ ما رديت على رسالة الحضور، انخصمت نقطة'); }
+        else fsStartCheck('admin', dl);
+      }
       else if (fresh) { playAlertSound('rest_end'); fsNotify('💬 مرسى السادس', 'رسالة جديدة من الأدمن'); showCheerMessage('💬 وصلتك رسالة من الأدمن'); }
     }
     window.fsReply = async function (preset) {
@@ -6067,7 +6151,7 @@
     const FS_R = 100, FS_C = 2 * Math.PI * FS_R;
     function fsShow() {
       fsOv(`<div class="max-w-md mx-auto space-y-4 text-center">
-        <div class="flex items-center justify-between"><div class="text-right"><div class="text-[11px] font-extrabold text-goldBright">✦ مرسى السادس</div><div class="text-lg font-black">🎯 جلسة ${FS.hours} ساعة</div></div><button onclick="fsQuit()" class="h-10 px-4 text-xs font-black rounded-2xl" style="background:rgba(244,63,94,.15);border:1px solid rgba(253,164,175,.5);color:#FECDD3">إنهاء مبكر</button></div>
+        <div class="flex items-center justify-between"><div class="text-right"><div class="text-[11px] font-extrabold text-goldBright">✦ مرسى السادس</div><div class="text-lg font-black">🎯 جلسة ${FS.hours} ساعة</div></div><div class="flex gap-2"><button onclick="fsDeleteMine('${FS.id}')" class="h-10 w-10 text-sm font-black rounded-2xl" style="background:rgba(255,255,255,.08);border:1px solid rgba(253,164,175,.4);color:#FECDD3" title="حذف الجلسة">🗑</button><button onclick="fsQuit()" class="h-10 px-4 text-xs font-black rounded-2xl" style="background:rgba(244,63,94,.15);border:1px solid rgba(253,164,175,.5);color:#FECDD3">إنهاء مبكر</button></div></div>
         <div id="fsPhase"></div>
         <div class="relative mx-auto" style="width:250px;height:250px">
           <svg viewBox="0 0 240 240" width="250" height="250" style="transform:rotate(-90deg)"><circle cx="120" cy="120" r="${FS_R}" fill="rgba(255,255,255,.04)" stroke="rgba(255,255,255,.12)" stroke-width="12"/><circle id="fsRing" cx="120" cy="120" r="${FS_R}" fill="none" stroke="#E5C37A" stroke-width="12" stroke-linecap="round" stroke-dasharray="${FS_C}" stroke-dashoffset="${FS_C}" style="transition:stroke-dashoffset .9s linear"/></svg>
@@ -6083,7 +6167,7 @@
         <div class="grid grid-cols-2 gap-3 pt-1">
           <button id="fsBrk" onclick="fsBreak()" class="fs-ghost h-14 text-sm"></button>
           <label class="fs-gold h-14 text-sm flex items-center justify-center cursor-pointer">📸 أرفق صورة (+${FS_PHOTO})<input type="file" accept="image/*" class="hidden" onchange="fsPhoto(this)" /></label></div>
-        <p class="text-[11px] font-bold opacity-65">📸 الصورة تنرسل للأدمن للتوثيق · إذا سكّرت الصفحة تكمل جلستك من نفس المكان</p></div>`);
+        <p class="text-[11px] font-bold opacity-65">📸 الصورة تنرسل للأدمن للتوثيق · إذا سكّرت الصفحة تكمل جلستك من نفس المكان<br><span style="color:#FDA4AF">⚠️ إذا خلصت الجلسة بدون مرفق تنخصم منك ${FS_NOPHOTO} نقاط</span></p></div>`);
       fsDraw(); fsRenderThread();
     }
     function fsDraw() {
@@ -6107,8 +6191,8 @@
       const c = FS.check;
       $('fsChk').innerHTML = c ? `<div class="fs-alert space-y-2"><div class="text-lg font-black">🔔 أنت موجود؟</div><div class="text-xs font-bold">اضغط خلال <b dir="ltr" class="text-base">${fsFmt((c.deadline - now) / 1000).slice(3)}</b> وإلا تنخصم نقطة</div><button onclick="fsAck()" class="w-full h-12 rounded-2xl bg-white font-black" style="color:#BE123C">أنا موجود ✅</button></div>` : '';
     }
-    function fsStartCheck(k) {
-      FS.check = { k: k, deadline: Date.now() + FS_CHECK_MS };
+    function fsStartCheck(k, dl) {
+      FS.check = { k: k, deadline: dl || (Date.now() + FS_CHECK_MS) };
       playAlertSound('challenge_end'); fsNotify('🔔 مرسى السادس', 'أنت موجود؟ ردّ خلال 5 دقايق'); fsSave(); fsPush(); fsDraw();
     }
     window.fsAck = function () {
@@ -6139,22 +6223,23 @@
       fsSave(); fsPush(); fsDraw();
     };
     window.fsQuit = function () {
-      if (!FS || !confirm('تنهي الجلسة بدري؟ ما تحصل نقاط الإكمال (' + FS_FULL + ').')) return;
+      if (!FS || !confirm('تنهي الجلسة بدري؟ ما تحصل نقاط الإكمال (' + FS_FULL + ').' + (FS.photos === 0 ? ' وبدون مرفق تنخصم منك ' + FS_NOPHOTO + ' نقاط.' : ''))) return;
       fsFinish(false);
     };
     function fsFinish(done) {
       clearInterval(fsTimer);
       FS.status = done ? 'done' : 'quit'; FS.check = null;
       if (done) { fsPts(FS_FULL); playAlertSound('session_end'); fsNotify('🎉 مرسى السادس', 'كملت جلستك +' + FS_FULL + ' نقطة'); }
+      const noPhoto = FS.photos === 0; if (noPhoto) fsPts(-FS_NOPHOTO);
       const pp = fsCur && fsCur.p && fsCur.p[FS.partnerUid];
-      fsPush({ endedAt: Date.now(), completed: !!done }, fsFinished(pp) ? { status: 'done' } : {});
+      fsPush({ endedAt: Date.now(), completed: !!done, noPhoto: noPhoto }, fsFinished(pp) ? { status: 'done' } : {});
       const f = FS; FS = null; try { localStorage.removeItem(FS_KEY); } catch (e) {}
       const ok = f.checks.filter(c => c.res === 'ok').length;
       fsOv(`<div class="max-w-md mx-auto text-center space-y-4 pt-8">
         <div class="mx-auto w-24 h-24 rounded-full flex items-center justify-center text-5xl" style="background:linear-gradient(135deg,#E5C37A,#C69C4E);box-shadow:0 12px 30px -8px rgba(198,156,78,.8)">${done ? '🏆' : '🏁'}</div>
         <h2 class="text-2xl font-black text-goldBright">${done ? 'كملت جلستك كاملة!' : 'انتهت الجلسة'}</h2>
         <div class="fs-card space-y-3"><div class="flex gap-2"><div class="fs-stat"><b dir="ltr" style="font-size:15px">${fsFmt(f.studySec)}</b><span>دراسة</span></div><div class="fs-stat"><b>${ok}</b><span>حضور</span></div><div class="fs-stat"><b style="color:#FB7185">${f.checks.length - ok}</b><span>فائت</span></div><div class="fs-stat"><b>${f.photos}</b><span>مرفقات</span></div></div>
-        <div class="text-3xl font-black text-goldBright">⭐ ${f.pts >= 0 ? '+' : ''}${f.pts} نقطة</div></div>
+        ${noPhoto ? '<div class="text-xs font-black rounded-xl p-2" style="background:rgba(244,63,94,.18);color:#FECDD3">🚫 ما أرفقت صورة للملخص: −' + FS_NOPHOTO + ' نقاط</div>' : ''}<div class="text-3xl font-black text-goldBright">⭐ ${f.pts >= 0 ? '+' : ''}${f.pts} نقطة</div></div>
         <button onclick="fsClose()" class="fs-gold w-full h-14 text-base">تمام</button></div>`);
     }
     window.fsPhoto = function (inp) {
@@ -6182,6 +6267,10 @@
     let fsListOpen = false;
     const fsRefreshAdmin = () => { const bx = document.getElementById('adminFocusList'); if (bx) bx.dataset.sig = ''; renderAdminFocus(); };
     window.fsAdminToggle = id => { fsOpenAdmin.has(id) ? fsOpenAdmin.delete(id) : fsOpenAdmin.add(id); fsRefreshAdmin(); };
+    window.fsAdminDelete = async id => {
+      if (!confirm('تحذف هذه الجلسة نهائياً من عند الطرفين؟')) return;
+      if (await fsRemove(id)) { fsAll = fsAll.filter(x => x.id !== id); fsOpenAdmin.delete(id); fsRefreshAdmin(); showCheerMessage('🗑 انحذفت الجلسة'); }
+    };
     window.fsAdminListToggle = () => { fsListOpen = !fsListOpen; fsRefreshAdmin(); };
     async function fsAdminSend(sid, uid, text, extra) {
       const d = fsAll.find(x => x.id === sid), nm = d ? (d.fromUid === uid ? d.fromName : d.toName) : 'طالب';
@@ -6222,7 +6311,7 @@
           '<button type="button" onclick="fsAdminToggle(\'' + sid + '\')" class="w-full flex items-center gap-2.5 p-2.5 text-right"><span class="w-9 h-9 shrink-0 rounded-full bg-gold text-navyDeep font-black flex items-center justify-center">' + (i + 1) + '</span>' +
           '<span class="flex-1 min-w-0 text-[13px] font-black truncate">جلسة ' + (i + 1) + ' · ' + esc(d.fromName) + ' ⚔️ ' + esc(d.toName) + ' · ' + d.hours + ' س</span>' +
           '<span class="px-2 py-0.5 rounded-full text-[10px] font-black ' + (lv ? 'bg-emerald-500' : d.status === 'done' ? 'bg-emerald-700' : 'bg-amber-500 text-navyDeep') + '">' + (lv ? 'جارية' : d.status === 'done' ? 'انتهت' : 'متوقفة') + '</span><span class="text-xs">' + (open ? '▲' : '▼') + '</span></button>' +
-          (open ? '<div class="p-2.5 pt-0 space-y-2">' + pls(d).map(row(d, sid, open)).join('') + '<button type="button" onclick="fsAdminToggle(\'' + sid + '\')" class="w-full h-8 rounded-xl bg-rose-600/20 text-rose-200 border border-rose-300/50 text-xs font-black">اطلع من الجلسة</button></div>' : '') + '</div>';
+          (open ? '<div class="p-2.5 pt-0 space-y-2">' + pls(d).map(row(d, sid, open)).join('') + '<div class="grid grid-cols-2 gap-2"><button type="button" onclick="fsAdminToggle(\'' + sid + '\')" class="h-9 rounded-xl bg-white/10 text-white border border-gold/40 text-xs font-black">طيّ ▲</button><button type="button" onclick="fsAdminDelete(\'' + sid + '\')" class="h-9 rounded-xl bg-rose-600/25 text-rose-100 border border-rose-300/50 text-xs font-black">🗑 حذف الجلسة</button></div></div>' : '') + '</div>';
       };
       const head = '<button type="button" onclick="fsAdminListToggle()" class="w-full h-11 rounded-2xl bg-gold text-navyDeep font-black text-sm">📋 الجلسات (' + duo.length + ')' + (nLive ? ' · 🟢 ' + nLive + ' جارية' : '') + ' ' + (fsListOpen ? '▲' : '▼') + '</button>';
       const body = !fsListOpen ? '' : !duo.length ? '<p class="text-xs font-bold opacity-70">ماكو جلسات تركيز هسه.</p>' : '<div class="space-y-2" style="max-height:75vh;overflow-y:auto">' + duo.map(card).join('') + '</div>';
